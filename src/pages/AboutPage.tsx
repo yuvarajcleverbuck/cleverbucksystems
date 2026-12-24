@@ -1,6 +1,7 @@
 import React from 'react';
 import { PageId } from '../types';
 import { COMPANY_INFO, IMAGES, DATA_SECURITY_CONTROLS } from '../data/companyData';
+import { EmailLink } from '../components/EmailLink';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   ShieldCheck,
@@ -157,9 +158,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 </div>
                 <div className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-[#0B7A73]" />
-                  <a href={`mailto:${COMPANY_INFO.salesEmail}`} className="hover:underline text-[#0F2C36]">
+                  <EmailLink to={COMPANY_INFO.salesEmail} className="hover:underline text-[#0F2C36]">
                     {COMPANY_INFO.salesEmail}
-                  </a>
+                  </EmailLink>
                 </div>
                 <div className="flex items-center gap-2 pt-1">
                   <Clock className="w-4 h-4 text-[#0B7A73]" />

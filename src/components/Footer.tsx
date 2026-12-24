@@ -1,6 +1,8 @@
 import React from 'react';
 import { PageId } from '../types';
+import { PageLink } from './PageLink';
 import { COMPANY_INFO } from '../data/companyData';
+import { EmailLink } from './EmailLink';
 import { Phone, Mail, MapPin, ShieldCheck, ArrowRight, Globe } from 'lucide-react';
 
 interface FooterProps {
@@ -10,7 +12,6 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const handleNavClick = (page: PageId) => {
     onNavigate(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -25,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <div className="flex items-center gap-4">
               <div className="bg-white rounded-xl px-3 py-2 shadow-sm shrink-0">
                 <img
-                  src="/assets/aistudio/image_f2e9363f.png"
+                  src="/assets/aistudio/cleverbuck-logo.png"
                   alt="Cleverbuck Systems logo"
                   referrerPolicy="no-referrer"
                   className="h-20 sm:h-24 w-auto object-contain"
@@ -60,13 +61,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <Phone className="w-4 h-4 text-[#6FE3D8]" />
                 <span>India Office: {COMPANY_INFO.indiaPhoneDisplay}</span>
               </a>
-              <a
-                href={`mailto:${COMPANY_INFO.salesEmail}`}
+              <EmailLink
+                to={COMPANY_INFO.salesEmail}
                 className="flex items-center gap-2 hover:text-[#6FE3D8] transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#6FE3D8]" />
                 <span>{COMPANY_INFO.salesEmail}</span>
-              </a>
+              </EmailLink>
             </div>
           </div>
 
@@ -77,45 +78,50 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h2>
             <ul className="space-y-2.5 text-sm text-white/75">
               <li>
-                <button
-                  onClick={() => handleNavClick('medical-billing')}
+                <PageLink
+                  page="medical-billing"
+                  onFollow={() => handleNavClick('medical-billing')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Medical Billing &amp; RCM
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('medical-coding')}
+                <PageLink
+                  page="medical-coding"
+                  onFollow={() => handleNavClick('medical-coding')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Medical Coding Services
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('medical-transcription')}
+                <PageLink
+                  page="medical-transcription"
+                  onFollow={() => handleNavClick('medical-transcription')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Medical Transcription
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('denial-management')}
+                <PageLink
+                  page="denial-management"
+                  onFollow={() => handleNavClick('denial-management')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Denial &amp; Payer Support
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('quote')}
+                <PageLink
+                  page="quote"
+                  onFollow={() => handleNavClick('quote')}
                   className="text-[#6FE3D8] hover:text-white font-medium flex items-center gap-1.5 transition-colors pt-1"
                 >
                   <span>Request RCM Quote</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </PageLink>
               </li>
             </ul>
           </div>
@@ -127,20 +133,22 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h2>
             <ul className="space-y-2.5 text-sm text-white/75">
               <li>
-                <button
-                  onClick={() => handleNavClick('title-services')}
+                <PageLink
+                  page="title-services"
+                  onFollow={() => handleNavClick('title-services')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Real Estate &amp; Title
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('rebar-services')}
+                <PageLink
+                  page="rebar-services"
+                  onFollow={() => handleNavClick('rebar-services')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Rebar Services
-                </button>
+                </PageLink>
               </li>
               <li className="pt-2">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-white/90 mb-2">
@@ -148,20 +156,22 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </h2>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('about')}
+                <PageLink
+                  page="about"
+                  onFollow={() => handleNavClick('about')}
                   className="hover:text-white transition-colors text-left"
                 >
                   About Cleverbuck
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('contact')}
+                <PageLink
+                  page="contact"
+                  onFollow={() => handleNavClick('contact')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Contact &amp; Offices
-                </button>
+                </PageLink>
               </li>
             </ul>
           </div>
@@ -206,19 +216,21 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           <div className="flex items-center gap-6">
-            <button
-              onClick={() => handleNavClick('privacy-policy')}
+            <PageLink
+              page="privacy-policy"
+              onFollow={() => handleNavClick('privacy-policy')}
               className="hover:text-white transition-colors"
             >
               Privacy Policy
-            </button>
+            </PageLink>
             <span className="text-white/20">·</span>
-            <button
-              onClick={() => handleNavClick('terms')}
+            <PageLink
+              page="terms"
+              onFollow={() => handleNavClick('terms')}
               className="hover:text-white transition-colors"
             >
               Terms &amp; Conditions
-            </button>
+            </PageLink>
           </div>
         </div>
 

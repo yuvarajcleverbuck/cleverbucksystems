@@ -1,8 +1,6 @@
 {
-  "name": "Remix Corporate professional Design Arrow Space Tech",
-  "description": "Corporate website redesign for Arrowspace Technology Solutions offering professional rebar estimation, 2D rebar detailing, and property title services.",
+  "name": "Cleverbuck Systems Website",
+  "description": "Corporate website for Cleverbuck Systems: healthcare revenue cycle management, title support and rebar services.",
   "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": []
 }

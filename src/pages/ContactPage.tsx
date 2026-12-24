@@ -1,6 +1,7 @@
 import React from 'react';
 import { PageId } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
+import { EmailLink } from '../components/EmailLink';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactForm } from '../components/ContactForm';
 import { MapPin, Phone, Mail, Clock, Building2, Globe } from 'lucide-react';
@@ -35,7 +36,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
           {/* Main Direct Message Form */}
           <div className="lg:col-span-7">
-            <ContactForm />
+            <ContactForm onNavigate={onNavigate} />
           </div>
 
           {/* Office Directory & Coordinates */}
@@ -78,12 +79,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   <Mail className="w-5 h-5 text-[#6FE3D8] shrink-0 mt-0.5" />
                   <div>
                     <span className="text-xs text-white/60 block">Email Inquiries</span>
-                    <a
-                      href={`mailto:${COMPANY_INFO.salesEmail}`}
+                    <EmailLink
+                      to={COMPANY_INFO.salesEmail}
                       className="font-medium hover:text-[#6FE3D8] transition-colors"
                     >
                       {COMPANY_INFO.salesEmail}
-                    </a>
+                    </EmailLink>
                   </div>
                 </div>
 

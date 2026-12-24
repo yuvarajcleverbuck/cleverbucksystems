@@ -1,6 +1,7 @@
 import React from 'react';
 import { PageId } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
+import { EmailLink } from '../components/EmailLink';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { QuoteForm } from '../components/QuoteForm';
 import { Phone, Mail, ShieldCheck, Clock, Stethoscope } from 'lucide-react';
@@ -35,7 +36,7 @@ export const QuotePage: React.FC<QuotePageProps> = ({ onNavigate }) => {
 
           {/* Main Interactive Form Column */}
           <div className="lg:col-span-8">
-            <QuoteForm />
+            <QuoteForm onNavigate={onNavigate} />
           </div>
 
           {/* Sidebar Guidelines & Direct Contact */}
@@ -91,13 +92,13 @@ export const QuotePage: React.FC<QuotePageProps> = ({ onNavigate }) => {
                   <Phone className="w-4 h-4 text-[#6FE3D8]" />
                   <span>India: {COMPANY_INFO.indiaPhoneDisplay}</span>
                 </a>
-                <a
-                  href={`mailto:${COMPANY_INFO.salesEmail}`}
+                <EmailLink
+                  to={COMPANY_INFO.salesEmail}
                   className="flex items-center gap-2 hover:text-[#6FE3D8] transition-colors"
                 >
                   <Mail className="w-4 h-4 text-[#6FE3D8]" />
                   <span>{COMPANY_INFO.salesEmail}</span>
-                </a>
+                </EmailLink>
               </div>
             </div>
 

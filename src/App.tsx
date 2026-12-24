@@ -1,54 +1,61 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense } from 'react';
 import { PageId } from './types';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { ServicePage } from './pages/ServicePage';
-import { QuotePage } from './pages/QuotePage';
-import { ContactPage } from './pages/ContactPage';
-import { LegalPage } from './pages/LegalPage';
+import { EmailFallbackPanel } from './components/EmailFallbackPanel';
+import { getPageMetadata } from './seo';
+import { SITE_URL, pagePath, readLocation } from './routes';
+
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ServicePage = lazy(() => import('./pages/ServicePage').then((m) => ({ default: m.ServicePage })));
+const QuotePage = lazy(() => import('./pages/QuotePage').then((m) => ({ default: m.QuotePage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })));
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageId>('home');
+  const [currentPage, setCurrentPage] = useState<PageId>(readLocation);
 
   useEffect(() => {
-    const parseHash = (): PageId => {
-      const hash = window.location.hash.replace(/^#\/?/, '');
-      const validPages: PageId[] = [
-        'home',
-        'about',
-        'medical-billing',
-        'medical-coding',
-        'medical-transcription',
-        'denial-management',
-        'title-services',
-        'rebar-services',
-        'quote',
-        'contact',
-        'privacy-policy',
-        'terms',
-      ];
-      if (validPages.includes(hash as PageId)) {
-        return hash as PageId;
-      }
-      return 'home';
+    const syncWithAddress = () => setCurrentPage(readLocation());
+    // popstate covers back/forward; hashchange catches old `#about` links typed into an open tab.
+    window.addEventListener('popstate', syncWithAddress);
+    window.addEventListener('hashchange', syncWithAddress);
+    return () => {
+      window.removeEventListener('popstate', syncWithAddress);
+      window.removeEventListener('hashchange', syncWithAddress);
     };
-
-    setCurrentPage(parseHash());
-
-    const handleHashChange = () => {
-      setCurrentPage(parseHash());
-    };
-
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  useEffect(() => {
+    const { title, description } = getPageMetadata(currentPage);
+    document.title = title;
+    const updateMeta = (selector: string, content: string) => document.querySelector(selector)?.setAttribute('content', content);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE_URL + pagePath(currentPage));
+    updateMeta('meta[property="og:url"]', SITE_URL + pagePath(currentPage));
+    updateMeta('meta[name="description"]', description);
+    updateMeta('meta[property="og:title"]', title);
+    updateMeta('meta[property="og:description"]', description);
+    updateMeta('meta[name="twitter:title"]', title);
+    updateMeta('meta[name="twitter:description"]', description);
+  }, [currentPage]);
+
+  // Every page change, including Back and Forward, starts at the top. Done after the new page is in place,
+  // so a smooth scroll from the old page can't get cut short.
+  const hasNavigated = useRef(false);
+  useLayoutEffect(() => {
+    if (!hasNavigated.current) {
+      hasNavigated.current = true;
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [currentPage]);
+
   const handleNavigate = (page: PageId) => {
-    setCurrentPage(page);
-    window.location.hash = page === 'home' ? '' : `#${page}`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const path = pagePath(page);
+    if (window.location.pathname !== path || window.location.hash) window.history.pushState(null, '', path);
+    if (page === currentPage) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else setCurrentPage(page);
   };
 
   return (
@@ -63,6 +70,7 @@ export default function App() {
       <Header currentPage={currentPage} onNavigate={handleNavigate} />
 
       <main id="main-content" className="flex-1 focus:outline-none" tabIndex={-1}>
+        <Suspense fallback={<div className="min-h-screen" />}>
         {currentPage === 'home' && <HomePage onNavigate={handleNavigate} />}
         {currentPage === 'about' && <AboutPage onNavigate={handleNavigate} />}
 
@@ -94,9 +102,11 @@ export default function App() {
         {currentPage === 'terms' && (
           <LegalPage pageId="terms" onNavigate={handleNavigate} />
         )}
+        </Suspense>
       </main>
 
       <Footer onNavigate={handleNavigate} />
+      <EmailFallbackPanel />
     </div>
   );
 }

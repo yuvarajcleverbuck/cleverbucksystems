@@ -1,11 +1,11 @@
 import { FAQItem, ServiceDetail } from '../types';
-import heroOperationsImg from '../assets/images/hero_cleverbuck_operations_1796898068995.jpg';
-import healthcareRcmImg from '../assets/images/healthcare_rcm_billing_1796898070719.jpg';
-import medicalTranscriptionImg from '../assets/images/medical_transcription_coding_1796898070021.jpg';
-import dataSecurityImg from '../assets/images/data_security_operations_1796898071556.jpg';
-import titleAbstractImg from '../assets/images/property_title_abstract_1793254462094.jpg';
-import rebarDetailingImg from '../assets/images/rebar_shop_drawings_1793254460818.jpg';
-import heroRebarImg from '../assets/images/hero_rebar_engineering_1793254459275.jpg';
+import heroOperationsImg from '../assets/images/hero_cleverbuck_operations_1796898068995.webp';
+import healthcareRcmImg from '../assets/images/healthcare_rcm_billing_1796898070719.webp';
+import medicalTranscriptionImg from '../assets/images/medical_transcription_coding_1796898070021.webp';
+import dataSecurityImg from '../assets/images/data_security_operations_1796898071556.webp';
+import titleAbstractImg from '../assets/images/property_title_abstract_1793254462094.webp';
+import rebarDetailingImg from '../assets/images/rebar_shop_drawings_1793254460818.webp';
+import heroRebarImg from '../assets/images/hero_rebar_engineering_1793254459275.webp';
 
 export const COMPANY_INFO = {
   name: 'Cleverbuck Systems Pvt. Ltd.',

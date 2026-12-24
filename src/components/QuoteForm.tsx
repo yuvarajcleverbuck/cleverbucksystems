@@ -1,14 +1,23 @@
 import React, { useState } from 'react';
 import { ServiceCategory } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
+import { PageId } from '../types';
+import { PageLink } from './PageLink';
+import { focusFirstError } from './formMail';
+import { EmailChoices } from './EmailChoices';
+import { EmailDraft, composeBody, mailtoUrl } from './emailFallback';
+import { sendForm } from './sendForm';
+
+const MAX_FILE_MB = 20; // most email providers stop at about 25 MB
+const ALLOWED_FILE_TYPES = ['.pdf', '.dwg', '.dxf', '.zip', '.xlsx', '.doc', '.docx'];
 import { UploadCloud, CheckCircle2, AlertCircle, FileText, X, ArrowRight, Info } from 'lucide-react';
 
 interface QuoteFormProps {
   initialCategory?: ServiceCategory;
-  onSuccess?: () => void;
+  onNavigate: (page: PageId) => void;
 }
 
-export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthcare-rcm' }) => {
+export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthcare-rcm', onNavigate }) => {
   const [serviceCategory, setServiceCategory] = useState<ServiceCategory>(initialCategory);
   const [fullName, setFullName] = useState('');
   const [organization, setOrganization] = useState('');
@@ -17,13 +26,16 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
   const [projectType, setProjectType] = useState('');
   const [scopeDescription, setScopeDescription] = useState('');
   const [estimatedTimeline, setEstimatedTimeline] = useState('Standard Pilot (1-2 weeks)');
-  const [attachedFile, setAttachedFile] = useState<{ name: string; size: string } | null>(null);
+  const [attachedFile, setAttachedFile] = useState<{ name: string; size: string; file: File } | null>(null);
+  const [fileError, setFileError] = useState('');
 
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState('');
+  const [trap, setTrap] = useState(''); // hidden field that real visitors leave empty
   const [submittedData, setSubmittedData] = useState<{
-    referenceId: string;
-    submittedAt: string;
+    draft: EmailDraft;
+    sent: boolean;
     details: {
       fullName: string;
       email: string;
@@ -75,18 +87,27 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
     }
 
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    return newErrors;
+  };
+
+  const acceptFile = (file?: File) => {
+    if (!file) return;
+    const extension = `.${file.name.split('.').pop()?.toLowerCase() ?? ''}`;
+    if (!ALLOWED_FILE_TYPES.includes(extension)) {
+      setFileError(`We can't accept ${extension} files. Please use PDF, DWG, DXF, ZIP, Excel or Word.`);
+      return;
+    }
+    if (file.size > MAX_FILE_MB * 1024 * 1024) {
+      setFileError(`That file is ${(file.size / (1024 * 1024)).toFixed(0)} MB. The limit is ${MAX_FILE_MB} MB; a ZIP often helps.`);
+      return;
+    }
+    setFileError('');
+    setAttachedFile({ name: file.name, size: `${(file.size / (1024 * 1024)).toFixed(2)} MB`, file });
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
-      setAttachedFile({
-        name: file.name,
-        size: `${sizeMB} MB`,
-      });
-    }
+    acceptFile(e.target.files?.[0]);
+    e.target.value = '';
   };
 
   const handleDragOver = (e: React.DragEvent) => {
@@ -95,47 +116,70 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
-    const file = e.dataTransfer.files?.[0];
-    if (file) {
-      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
-      setAttachedFile({
-        name: file.name,
-        size: `${sizeMB} MB`,
-      });
-    }
+    acceptFile(e.dataTransfer.files?.[0]);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (sending) return;
+    const errs = validate();
+    if (Object.keys(errs).length) {
+      focusFirstError(
+        [['fullName', 'quote-fullName'], ['workEmail', 'quote-email'], ['projectType', 'quote-type'], ['scopeDescription', 'quote-scope']],
+        errs,
+      );
+      return;
+    }
 
-    setIsSubmitting(true);
+    const category = serviceCategory === 'healthcare-rcm' ? 'Healthcare Revenue Cycle Management' : 'Real Estate Title & Rebar Support';
+    const details = {
+      fullName,
+      email: workEmail,
+      organization: organization || 'Direct Inquirer',
+      category,
+      projectType,
+      timeline: estimatedTimeline,
+      fileName: attachedFile?.name,
+    };
+    const draft: EmailDraft = {
+      to: COMPANY_INFO.salesEmail,
+      subject: `Quote request: ${projectType}`,
+      body: composeBody([
+        ['Name', fullName], ['Organization', organization], ['Email', workEmail], ['Phone', phone],
+        ['Service', projectType], ['Timeline', estimatedTimeline], ['Scope', scopeDescription],
+      ]),
+    };
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmittedData({
-        referenceId: `CBS-${Date.now().toString().slice(-6)}`,
-        submittedAt: new Date().toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-        }),
-        details: {
-          fullName,
-          email: workEmail,
-          organization: organization || 'Direct Inquirer',
-          category:
-            serviceCategory === 'healthcare-rcm'
-              ? 'Healthcare Revenue Cycle Management'
-              : 'Real Estate Title & Rebar Support',
-          projectType,
-          timeline: estimatedTimeline,
-          fileName: attachedFile?.name,
-        },
-      });
-    }, 600);
+    const data = new FormData();
+    data.set('name', fullName);
+    data.set('organization', organization);
+    data.set('email', workEmail);
+    data.set('phone', phone);
+    data.set('category', category);
+    data.set('projectType', projectType);
+    data.set('timeline', estimatedTimeline);
+    data.set('scope', scopeDescription);
+    data.set('website', trap);
+    if (attachedFile) data.set('file', attachedFile.file);
+
+    setSendError('');
+    setSending(true);
+    const result = await sendForm('/api/quote', data);
+    setSending(false);
+
+    if (result.ok) {
+      setSubmittedData({ draft, sent: true, details });
+      return;
+    }
+    if (result.reason === 'too_many') {
+      setSendError(`You have sent a few requests already. Please wait a few minutes, or call us on ${COMPANY_INFO.usPhoneDisplay}.`);
+      return;
+    }
+    if (result.reason === 'file_too_large') {
+      setSendError(`That file is too large for us to receive (the limit is ${MAX_FILE_MB} MB). Please remove it.`);
+      return;
+    }
+    setSubmittedData({ draft, sent: false, details });
   };
 
   const resetForm = () => {
@@ -147,6 +191,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
     setProjectType('');
     setScopeDescription('');
     setAttachedFile(null);
+    setFileError('');
     setErrors({});
   };
 
@@ -210,14 +255,16 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
           <div className="flex items-start gap-4 p-5 bg-[#E6F4F3] border border-[#B5E0DC] rounded-xl text-[#0F2C36]">
             <CheckCircle2 className="w-6 h-6 text-[#0B7A73] shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-bold text-lg text-[#0F2C36]">
-                Quote Request Prepared
-              </h3>
+              <h3 className="font-bold text-lg text-[#0F2C36]">{submittedData.sent ? 'Request sent' : "We couldn't send it from here"}</h3>
               <p className="text-sm text-[#263445] mt-1">
-                Your inquiry summary has been prepared with reference ID{' '}
-                <span className="font-mono font-semibold text-[#0F2C36]">
-                  {submittedData.referenceId}
-                </span>. Use the direct dispatch button below to open an addressed email to our Salem &amp; US client desk.
+                {submittedData.sent ? (
+                  <>Thank you, {submittedData.details.fullName}. Our team has your request and will reply to <span className="font-semibold">{submittedData.details.email}</span>.</>
+                ) : (
+                  <>
+                    Sorry, your request wasn&apos;t sent. You can email it to <span className="font-semibold">{COMPANY_INFO.salesEmail}</span> instead.
+                    {submittedData.details.fileName && <> Please attach <strong>{submittedData.details.fileName}</strong> to that email.</>}
+                  </>
+                )}
               </p>
             </div>
           </div>
@@ -269,13 +316,24 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
             </div>
           </div>
 
+          {!submittedData.sent && (
+            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 space-y-2">
+              <p className="text-xs text-[#667487]">Send it another way:</p>
+              <EmailChoices draft={submittedData.draft} copyWhat="message" />
+            </div>
+          )}
+
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
-            <a
-              href={`mailto:${COMPANY_INFO.salesEmail}?subject=Quote Request ${submittedData.referenceId} - ${encodeURIComponent(submittedData.details.projectType)}&body=${encodeURIComponent(`Name: ${submittedData.details.fullName}\nOrganization: ${submittedData.details.organization}\nEmail: ${submittedData.details.email}\nService: ${submittedData.details.projectType}\nTimeline: ${submittedData.details.timeline}\n\nScope:\n${scopeDescription}`)}`}
-              className="py-2.5 px-5 text-sm font-semibold text-white bg-[#0B7A73] rounded-lg hover:bg-[#08615B] transition-colors text-center"
-            >
-              Send Directly to {COMPANY_INFO.salesEmail}
-            </a>
+            {!submittedData.sent && (
+              <>
+                <a href={mailtoUrl(submittedData.draft)} className="py-2.5 px-5 text-sm font-semibold text-[#0F2C36] bg-white border border-[#CBD5E1] rounded-lg hover:bg-[#F8FAFC] text-center">
+                  Open my email app
+                </a>
+                <button type="button" onClick={() => setSubmittedData(null)} className="py-2.5 px-5 text-sm font-semibold text-white bg-[#0B7A73] rounded-lg hover:bg-[#08615B]">
+                  Try sending again
+                </button>
+              </>
+            )}
             <button
               type="button"
               onClick={resetForm}
@@ -286,7 +344,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6" noValidate>
+        <form onSubmit={handleSubmit} className="relative overflow-hidden p-6 sm:p-8 space-y-6" noValidate>
           <div className="space-y-1">
             <h3 className="text-lg font-bold text-[#0F2C36]">
               Project Details &amp; Volume Requirements
@@ -460,7 +518,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
           {/* File Upload Zone */}
           <div>
             <label className="block text-xs font-semibold text-[#263445] mb-1.5">
-              Attach Non-PHI Specification Sheet / Sample Order / Drawings <span className="text-[#667487] font-normal">(optional, max 50MB)</span>
+              Attach Non-PHI Specification Sheet / Sample Order / Drawings <span className="text-[#667487] font-normal">(optional, up to 20 MB)</span>
             </label>
 
             {attachedFile ? (
@@ -472,7 +530,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
                       {attachedFile.name}
                     </span>
                     <span className="text-[11px] text-[#667487] block">
-                      Size: {attachedFile.size} · Document Attached
+                      {attachedFile.size} · Will be sent with your request
                     </span>
                   </div>
                 </div>
@@ -496,7 +554,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
                   id="file-upload-input"
                   className="hidden"
                   onChange={handleFileUpload}
-                  accept=".pdf,.dwg,.dxf,.zip,.xlsx,.doc,.docx"
+                  accept={ALLOWED_FILE_TYPES.join(',')}
                 />
                 <label htmlFor="file-upload-input" className="cursor-pointer block">
                   <UploadCloud className="w-8 h-8 text-[#0B7A73] mx-auto mb-2" />
@@ -511,23 +569,51 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
             )}
           </div>
 
+          {fileError && (
+            <p role="alert" className="text-xs text-rose-600 flex items-center gap-1">
+              <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              {fileError}
+            </p>
+          )}
+
+      <input
+        type="text"
+        name="website"
+        value={trap}
+        onChange={(e) => setTrap(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 opacity-0"
+      />
+
           <div className="p-3 bg-[#F1F5F9] rounded-lg text-xs text-[#667487] flex items-center gap-2">
             <Info className="w-4 h-4 text-[#0B7A73] shrink-0" />
             <span>
-              Do not upload unencrypted Protected Health Information (PHI) via web intake. Call {COMPANY_INFO.usPhoneDisplay} to establish an encrypted SFTP / VPN channel.
+              Do not upload unencrypted Protected Health Information (PHI) via web intake. Call {COMPANY_INFO.usPhoneDisplay} to establish an encrypted SFTP / VPN channel. See our{' '}
+              <PageLink page="privacy-policy" onFollow={() => onNavigate('privacy-policy')} className="font-semibold text-[#0B7A73] underline">
+                Privacy Policy
+              </PageLink>
+              .
             </span>
           </div>
 
-          <div>
+          <div className="space-y-3">
+      {sendError && (
+        <p role="alert" className="text-xs text-rose-600 flex items-start gap-1.5">
+          <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+          {sendError}
+        </p>
+      )}
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={sending}
               className="w-full py-3.5 px-6 font-semibold text-white bg-[#0B7A73] hover:bg-[#08615B] rounded-lg transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-75"
             >
-              {isSubmitting ? (
+              {sending ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                  <span>Preparing Inquiry Package...</span>
+                  <span>Sending...</span>
                 </>
               ) : (
                 <>

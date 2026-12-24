@@ -1,6 +1,7 @@
 import React from 'react';
 import { PageId } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
+import { EmailLink } from '../components/EmailLink';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 
 interface LegalPageProps {
@@ -67,9 +68,9 @@ export const LegalPage: React.FC<LegalPageProps> = ({ pageId, onNavigate }) => {
                 <h2 className="text-lg font-bold text-[#0F2C36]">5. Security &amp; Privacy Inquiries</h2>
                 <p>
                   Questions regarding data protection, audit documentation, or file retention schedules may be directed to{' '}
-                  <a href={`mailto:${COMPANY_INFO.salesEmail}`} className="text-[#0B7A73] font-medium hover:underline">
+                  <EmailLink to={COMPANY_INFO.salesEmail} className="text-[#0B7A73] font-medium hover:underline">
                     {COMPANY_INFO.salesEmail}
-                  </a>{' '}
+                  </EmailLink>{' '}
                   or our operations center at {COMPANY_INFO.headquarters.street}, {COMPANY_INFO.headquarters.cityStateZip}.
                 </p>
               </section>
@@ -108,9 +109,9 @@ export const LegalPage: React.FC<LegalPageProps> = ({ pageId, onNavigate }) => {
                 <h2 className="text-lg font-bold text-[#0F2C36]">5. Contact Information</h2>
                 <p>
                   For contractual or administrative inquiries, contact{' '}
-                  <a href={`mailto:${COMPANY_INFO.salesEmail}`} className="text-[#0B7A73] font-medium hover:underline">
+                  <EmailLink to={COMPANY_INFO.salesEmail} className="text-[#0B7A73] font-medium hover:underline">
                     {COMPANY_INFO.salesEmail}
-                  </a>{' '}
+                  </EmailLink>{' '}
                   or call {COMPANY_INFO.usPhoneDisplay} (US) / {COMPANY_INFO.indiaPhoneDisplay} (India).
                 </p>
               </section>
