@@ -24,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Brand & Mission Statement (col-span-4) */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-4">
-              <div className="bg-white rounded-xl px-3 py-2 shadow-sm shrink-0">
+              <div className="bg-white rounded-lg p-1 shadow-sm shrink-0">
                 <img
                   src="/assets/aistudio/cleverbuck-logo.png"
                   alt="Cleverbuck Systems logo"
