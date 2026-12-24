@@ -48,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
       {/* Top Utility Bar for Direct Contact */}
       <div className="bg-[#0F2C36] text-white/80 text-xs py-2 px-4 sm:px-8 border-b border-white/10 hidden sm:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-6">
+          <div className="hidden xl:flex items-center gap-6">
             <span className="flex items-center gap-1.5">
               <span className="text-white/55">Operations Center:</span>
               <span className="text-white">Salem, Tamil Nadu, India</span>
@@ -59,7 +59,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
               <span className="text-white">24/7 US &amp; Global Delivery</span>
             </span>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-x-5 gap-y-1">
             <a
               href={`tel:${COMPANY_INFO.usPhoneRaw}`}
               className="text-white/90 hover:text-white transition-colors tabular-nums"

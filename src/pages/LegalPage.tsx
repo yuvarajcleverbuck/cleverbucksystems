@@ -2,6 +2,7 @@ import React from 'react';
 import { PageId } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
 import { EmailLink } from '../components/EmailLink';
+import { PageHero } from '../components/PageHero';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 
 interface LegalPageProps {
@@ -21,16 +22,13 @@ export const LegalPage: React.FC<LegalPageProps> = ({ pageId, onNavigate }) => {
           onNavigate={onNavigate}
         />
 
-        <div className="mt-4 mb-10 space-y-3">
-          <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">
-            Legal &amp; Data Security Documentation
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#0F2C36] tracking-tight">
-            {isPrivacy ? 'Privacy & Data Security Policy' : 'Terms & Conditions of Service'}
-          </h1>
-          <p className="text-xs text-[#667487]">
-            Last Updated: January 2026 · {COMPANY_INFO.name}
-          </p>
+        <div className="mt-2 mb-8">
+          <PageHero
+            key={pageId}
+            eyebrow="Legal & Data Security Documentation"
+            title={isPrivacy ? 'Privacy & Data Security Policy' : 'Terms & Conditions of Service'}
+            text={`Last Updated: January 2026 · ${COMPANY_INFO.name}`}
+          />
         </div>
 
         <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-10 shadow-xs space-y-8 text-sm text-[#263445] leading-relaxed">

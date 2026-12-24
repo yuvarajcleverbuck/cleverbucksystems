@@ -14,6 +14,9 @@ import {
   Phone,
   Mail,
 } from 'lucide-react';
+import { PageHero } from '../components/PageHero';
+import { PageLink } from '../components/PageLink';
+import { StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 
 interface AboutPageProps {
   onNavigate: (page: PageId) => void;
@@ -31,16 +34,21 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         />
 
         {/* Hero Header */}
-        <div className="mt-4 mb-12 max-w-3xl space-y-4">
-          <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">
-            Company Profile &amp; Infrastructure
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#0F2C36] tracking-tight">
-            About Cleverbuck Systems Pvt. Ltd.
-          </h1>
-          <p className="text-base sm:text-lg text-[#667487] leading-relaxed">
-            An offshore IT outsourcing and BPO provider in Salem, Tamil Nadu, delivering specialized healthcare revenue cycle management, US real estate title support, and rebar engineering services.
-          </p>
+        <div className="mt-2 mb-12">
+          <PageHero
+            eyebrow="Company Profile & Infrastructure"
+            title="About Cleverbuck Systems Pvt. Ltd."
+            text="An offshore IT outsourcing and BPO provider in Salem, Tamil Nadu, delivering specialized healthcare revenue cycle management, US real estate title support, and rebar engineering services."
+          >
+            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              {[['80+', 'Trained professionals'], ['24/7', 'US time-zone support'], ['3', 'Service divisions']].map(([value, label]) => (
+                <div key={label} className="rounded-xl border border-white/15 bg-white/5 px-4 py-3">
+                  <dt className="text-2xl font-bold text-[#6FE3D8]">{value}</dt>
+                  <dd className="text-xs text-white/75">{label}</dd>
+                </div>
+              ))}
+            </dl>
+          </PageHero>
         </div>
 
         {/* Two-Column Company Story & Image */}
@@ -183,9 +191,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {DATA_SECURITY_CONTROLS.map((ctrl, idx) => (
-              <div key={idx} className="p-6 rounded-xl border border-[#E2E8F0] bg-white">
+              <StaggerItem key={idx} className="p-6 rounded-2xl border border-[#E2E8F0] bg-white transition-all hover:border-[#0B7A73] hover:shadow-lg">
                 <div className="w-10 h-10 rounded-lg bg-[#E6F4F3] text-[#0B7A73] flex items-center justify-center mb-4">
                   {idx % 3 === 0 ? (
                     <Lock className="w-5 h-5" />
@@ -201,9 +209,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 <p className="text-xs text-[#667487] leading-relaxed">
                   {ctrl.description}
                 </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
 
         {/* CTA */}
@@ -214,13 +222,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               Discuss your healthcare RCM, title support, or rebar detailing requirements with our leadership team.
             </p>
           </div>
-          <button
-            onClick={() => onNavigate('quote')}
+          <PageLink
+            page="quote"
+            onFollow={() => onNavigate('quote')}
             className="px-6 py-3 text-sm font-semibold text-white bg-[#0B7A73] hover:bg-[#08615B] rounded-lg transition-colors whitespace-nowrap flex items-center gap-2"
           >
             <span>Request a Quote</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </PageLink>
         </div>
 
       </div>

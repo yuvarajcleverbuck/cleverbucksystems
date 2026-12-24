@@ -5,6 +5,7 @@ import { EmailLink } from '../components/EmailLink';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactForm } from '../components/ContactForm';
 import { MapPin, Phone, Mail, Clock, Building2, Globe } from 'lucide-react';
+import { PageHero } from '../components/PageHero';
 
 interface ContactPageProps {
   onNavigate: (page: PageId) => void;
@@ -20,16 +21,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
           onNavigate={onNavigate}
         />
 
-        <div className="mt-4 mb-10 max-w-3xl space-y-3">
-          <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">
-            Offices &amp; Communication
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#0F2C36] tracking-tight">
-            Contact Cleverbuck Systems
-          </h1>
-          <p className="text-base text-[#667487] leading-relaxed">
-            Connect with our healthcare revenue cycle leads, real estate title coordinators, or rebar detailing desk. Reach our US toll-free support line or Salem operations center directly.
-          </p>
+        <div className="mt-2 mb-10">
+          <PageHero
+            eyebrow="Offices & Communication"
+            title="Contact Cleverbuck Systems"
+            text="Connect with our healthcare revenue cycle leads, real estate title coordinators, or rebar detailing desk. Reach our US toll-free support line or Salem operations center directly."
+          />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">

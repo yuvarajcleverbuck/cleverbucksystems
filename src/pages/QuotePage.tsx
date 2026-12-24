@@ -5,6 +5,7 @@ import { EmailLink } from '../components/EmailLink';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { QuoteForm } from '../components/QuoteForm';
 import { Phone, Mail, ShieldCheck, Clock, Stethoscope } from 'lucide-react';
+import { PageHero } from '../components/PageHero';
 
 interface QuotePageProps {
   onNavigate: (page: PageId) => void;
@@ -20,16 +21,12 @@ export const QuotePage: React.FC<QuotePageProps> = ({ onNavigate }) => {
           onNavigate={onNavigate}
         />
 
-        <div className="mt-4 mb-10 max-w-3xl space-y-3">
-          <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">
-            Service Scoping &amp; Onboarding
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#0F2C36] tracking-tight">
-            Request a Service Quote
-          </h1>
-          <p className="text-base text-[#667487] leading-relaxed">
-            Share your healthcare RCM volume, real estate title order specifications, or rebar drawing requirements. Our operations leads respond promptly with staffing options and turnaround schedules.
-          </p>
+        <div className="mt-2 mb-10">
+          <PageHero
+            eyebrow="Service Scoping & Onboarding"
+            title="Request a Service Quote"
+            text="Share your healthcare RCM volume, real estate title order specifications, or rebar drawing requirements. Our operations leads respond promptly with staffing options and turnaround schedules."
+          />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">

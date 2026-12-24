@@ -1,5 +1,6 @@
 import React from 'react';
 import { PageId } from '../types';
+import { PageLink } from './PageLink';
 
 interface BreadcrumbsProps {
   items: {
@@ -14,12 +15,9 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, onNavigate }) =
     <nav aria-label="Breadcrumb" className="py-3">
       <ol className="flex items-center gap-2 text-xs text-[#667487] flex-wrap">
         <li>
-          <button
-            onClick={() => onNavigate('home')}
-            className="hover:text-[#0B7A73] transition-colors focus:outline-none"
-          >
+          <PageLink page="home" onFollow={() => onNavigate('home')} className="hover:text-[#0B7A73] transition-colors">
             Home
-          </button>
+          </PageLink>
         </li>
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

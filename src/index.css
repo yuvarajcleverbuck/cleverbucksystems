@@ -28,3 +28,18 @@
     outline-offset: 2px;
   }
 }
+
+/* "How We Work": dashes that travel along the line joining the steps */
+.flow-line-x {
+  background: repeating-linear-gradient(90deg, #0B7A73 0 10px, transparent 10px 18px);
+  animation: flow-x 0.9s linear infinite;
+}
+.flow-line-y {
+  background: repeating-linear-gradient(180deg, #0B7A73 0 10px, transparent 10px 18px);
+  animation: flow-y 0.9s linear infinite;
+}
+@keyframes flow-x { to { background-position: 18px 0; } }
+@keyframes flow-y { to { background-position: 0 18px; } }
+@media (prefers-reduced-motion: reduce) {
+  .flow-line-x, .flow-line-y { animation: none; }
+}

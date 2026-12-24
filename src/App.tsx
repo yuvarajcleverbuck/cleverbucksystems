@@ -1,5 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense } from 'react';
 import { PageId } from './types';
+import { AnimatePresence, MotionConfig } from 'motion/react';
+import { SplashScreen } from './components/SplashScreen';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
@@ -15,6 +17,17 @@ const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default:
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>(readLocation);
+  // The opening screen shows once per visit, and only when someone arrives on the home page
+  const [showSplash, setShowSplash] = useState(() => {
+    if (readLocation() !== 'home') return false;
+    try {
+      if (sessionStorage.getItem('splash-seen')) return false;
+      sessionStorage.setItem('splash-seen', '1');
+    } catch {
+      // storage blocked: just show it
+    }
+    return true;
+  });
 
   useEffect(() => {
     const syncWithAddress = () => setCurrentPage(readLocation());
@@ -59,6 +72,8 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
+    <AnimatePresence>{showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}</AnimatePresence>
     <div className="min-h-screen flex flex-col bg-[#F5F7FA] text-[#263445]">
       <a
         href="#main-content"
@@ -108,5 +123,6 @@ export default function App() {
       <Footer onNavigate={handleNavigate} />
       <EmailFallbackPanel />
     </div>
+    </MotionConfig>
   );
 }

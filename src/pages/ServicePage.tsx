@@ -11,6 +11,9 @@ import {
   FileCheck2,
   Lock,
 } from 'lucide-react';
+import { PageHero } from '../components/PageHero';
+import { PageLink } from '../components/PageLink';
+import { StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 
 interface ServicePageProps {
   pageId: PageId;
@@ -24,12 +27,13 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
     return (
       <div className="py-20 text-center">
         <h2 className="text-xl font-bold text-[#0F2C36]">Service Not Found</h2>
-        <button
-          onClick={() => onNavigate('home')}
+        <PageLink
+          page="home"
+          onFollow={() => onNavigate('home')}
           className="mt-4 text-sm text-[#0B7A73] underline"
         >
           Return to Home
-        </button>
+        </PageLink>
       </div>
     );
   }
@@ -53,51 +57,36 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
         />
 
         {/* Hero Section of Service */}
-        <div className="mt-4 mb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-
-          <div className="lg:col-span-7 space-y-4">
-            <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">
-              {service.kicker}
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-[#0F2C36] tracking-tight text-balance">
-              {service.title}
-            </h1>
-            <p className="text-base sm:text-lg text-[#667487] leading-relaxed">
-              {service.summary}
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                onClick={() => onNavigate('quote')}
+        <div className="mt-2 mb-12">
+          <PageHero
+            key={service.id}
+            eyebrow={service.kicker}
+            title={service.title}
+            text={service.summary}
+            aside={
+              <div className="rounded-2xl overflow-hidden border border-white/15 aspect-4/3">
+                <img src={service.heroImage} alt={service.title} className="w-full h-full object-cover" />
+              </div>
+            }
+          >
+            <div className="pt-1 flex flex-wrap items-center gap-3">
+              <PageLink
+                page="quote"
+                onFollow={() => onNavigate('quote')}
                 className="px-5 py-3 text-sm font-semibold text-white bg-[#0B7A73] hover:bg-[#08615B] rounded-lg transition-colors flex items-center gap-2 group shadow-sm"
               >
                 <span>Request a Quote for this Service</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
-              <button
-                onClick={() => onNavigate('contact')}
-                className="px-5 py-3 text-sm font-semibold text-[#0F2C36] hover:bg-[#E6F4F3] border border-[#CBD5E1] rounded-lg transition-colors"
+              </PageLink>
+              <PageLink
+                page="contact"
+                onFollow={() => onNavigate('contact')}
+                className="px-5 py-3 text-sm font-semibold text-white hover:bg-white/15 bg-white/5 border border-white/20 rounded-lg transition-colors"
               >
                 Inquire Directly
-              </button>
+              </PageLink>
             </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-sm bg-white aspect-4/3">
-              <img
-                src={service.heroImage}
-                alt={service.title}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-                loading="eager"
-                onError={(e) => {
-                  (e.target as HTMLElement).style.display = 'none';
-                }}
-              />
-            </div>
-          </div>
-
+          </PageHero>
         </div>
 
         {/* Overview Section */}
@@ -124,11 +113,11 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerGrid key={service.id} className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {service.deliverables.map((deliv, idx) => (
-              <div
+              <StaggerItem
                 key={idx}
-                className="p-6 rounded-xl border border-[#E2E8F0] bg-white shadow-xs flex flex-col justify-between"
+                className="p-6 rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#0B7A73] bg-white shadow-xs transition-shadow hover:shadow-lg flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -144,9 +133,9 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
                     {deliv.description}
                   </p>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
 
         {/* Two-Column: Core Capabilities & Input Requirements */}
@@ -235,13 +224,14 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
               Share your volume requirements or request a pilot engagement with Cleverbuck Systems.
             </p>
           </div>
-          <button
-            onClick={() => onNavigate('quote')}
+          <PageLink
+            page="quote"
+            onFollow={() => onNavigate('quote')}
             className="px-6 py-3 text-sm font-semibold text-white bg-[#0B7A73] hover:bg-[#08615B] rounded-lg transition-colors whitespace-nowrap flex items-center gap-2"
           >
             <span>Request a Quote</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </PageLink>
         </div>
 
       </div>
