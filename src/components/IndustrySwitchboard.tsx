@@ -2,25 +2,26 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Building2, HardHat, Hospital, Scale, ShieldPlus, Stethoscope } from 'lucide-react';
 import { PageId } from '../types';
-import { INDUSTRIES, SERVICES_DATA } from '../data/companyData';
+import { IMAGES, INDUSTRIES, SERVICES_DATA } from '../data/companyData';
+import { FallbackImage } from './FallbackImage';
 import { PageLink } from './PageLink';
 import { CORPORATE_EASE } from './MotionPrimitives';
 
 // Same order as INDUSTRIES
-const DETAILS: { icon: typeof Hospital; services: PageId[] }[] = [
-  { icon: Hospital, services: ['medical-billing', 'medical-coding', 'medical-transcription', 'denial-management'] },
-  { icon: Stethoscope, services: ['medical-billing', 'medical-coding'] },
-  { icon: ShieldPlus, services: ['denial-management'] },
-  { icon: Building2, services: ['title-services'] },
-  { icon: Scale, services: ['title-services'] },
-  { icon: HardHat, services: ['rebar-services'] },
+const DETAILS: { icon: typeof Hospital; services: PageId[]; image: string; alt: string }[] = [
+  { icon: Hospital, image: IMAGES.healthcareRcm, alt: 'Billing specialist reviewing claims analytics', services: ['medical-billing', 'medical-coding', 'medical-transcription', 'denial-management'] },
+  { icon: Stethoscope, image: IMAGES.medicalTranscription, alt: 'Specialist transcribing clinical documentation', services: ['medical-billing', 'medical-coding'] },
+  { icon: ShieldPlus, image: IMAGES.healthcareRcm, alt: 'Specialist reviewing healthcare claims', services: ['denial-management'] },
+  { icon: Building2, image: IMAGES.titleAbstract, alt: 'Title abstract and recorded property documents', services: ['title-services'] },
+  { icon: Scale, image: IMAGES.titleAbstract, alt: 'Professional examining property records', services: ['title-services'] },
+  { icon: HardHat, image: IMAGES.commercialRebar, alt: 'Reinforcement steel on a construction site', services: ['rebar-services'] },
 ];
 
 /** Pick a type of organisation to see what Cleverbuck does for it. */
 export const IndustrySwitchboard: React.FC<{ onNavigate: (page: PageId) => void }> = ({ onNavigate }) => {
   const [index, setIndex] = useState(0);
   const active = INDUSTRIES[index];
-  const { icon: ActiveIcon, services } = DETAILS[index];
+  const { icon: ActiveIcon, services, image, alt } = DETAILS[index];
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
@@ -45,16 +46,21 @@ export const IndustrySwitchboard: React.FC<{ onNavigate: (page: PageId) => void 
         })}
       </div>
 
-      <div className="lg:col-span-7 relative overflow-hidden rounded-3xl bg-[#0F2C36] p-6 sm:p-10 text-white" aria-live="polite">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(420px_circle_at_90%_0%,rgba(11,122,115,0.6),transparent)]" />
+      <div className="lg:col-span-7 overflow-hidden rounded-3xl bg-[#0F2C36] text-white" aria-live="polite">
+        <div className="relative aspect-[16/8] overflow-hidden">
+          <motion.div key={image} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }} className="h-full w-full">
+            <FallbackImage src={image} alt={alt} className="drift h-full w-full object-cover" />
+          </motion.div>
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0F2C36] to-transparent" />
+        </div>
         <motion.div
           key={index}
           initial={{ opacity: 0, x: 16 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.3, ease: CORPORATE_EASE }}
-          className="relative h-full flex flex-col justify-center gap-4"
+          transition={{ duration: 0.35, ease: CORPORATE_EASE }}
+          className="relative -mt-10 flex flex-col gap-4 p-6 sm:p-8"
         >
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-[#6FE3D8]">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0B7A73] text-white shadow-lg">
             <ActiveIcon className="w-7 h-7" aria-hidden="true" />
           </span>
           <h3 className="text-2xl font-bold text-balance">{active.name}</h3>

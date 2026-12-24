@@ -5,6 +5,8 @@ import medicalTranscriptionImg from '../assets/images/medical_transcription_codi
 import dataSecurityImg from '../assets/images/data_security_operations_1796898071556.webp';
 import titleAbstractImg from '../assets/images/property_title_abstract_1793254462094.webp';
 import rebarDetailingImg from '../assets/images/rebar_shop_drawings_1793254460818.webp';
+import commercialRebarImg from '../assets/images/commercial_building_rebar_1793254460550.webp';
+import civilRebarImg from '../assets/images/civil_infrastructure_rebar_1793254461567.webp';
 import heroRebarImg from '../assets/images/hero_rebar_engineering_1793254459275.webp';
 
 export const COMPANY_INFO = {
@@ -41,6 +43,8 @@ export const IMAGES = {
   titleAbstract: titleAbstractImg,
   rebarDetailing: rebarDetailingImg,
   heroRebar: heroRebarImg,
+  commercialRebar: commercialRebarImg,
+  civilRebar: civilRebarImg,
 };
 
 export const SERVICES_DATA: Record<string, ServiceDetail> = {
@@ -187,7 +191,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     kicker: 'Claim Recovery & Payer Operations',
     summary:
       'Systematic root-cause denial resolution for healthcare providers alongside scalable claims BPM, paper-to-EDI conversion, repricing, and auto-adjudication support for healthcare payers.',
-    heroImage: IMAGES.dataSecurity,
+    heroImage: IMAGES.healthcareRcm,
     overview: [
       'Denied and underpaid claims represent immediate revenue leakage. Our denial management analysts categorize CARC/RARC denial codes, gather clinical substantiation, and execute timely payer appeals.',
       'For healthcare payers and TPAs, Cleverbuck Systems also delivers back-office claims BPM and KPM workflows—converting paper claims to clean EDI, performing contract repricing, and identifying overpaid claims.',
@@ -349,9 +353,9 @@ export const HEALTHCARE_SERVICES_LIST = [
 
 export const DATA_SECURITY_CONTROLS = [
   {
-    title: 'End-to-End Data Encryption',
+    title: 'Encrypted Data Handling',
     description:
-      'All client patient records, EDI feeds, title abstracts, and engineering drawings are transmitted and stored using encrypted channels.',
+      'Patient records, EDI feeds, title abstracts, and drawings are transmitted and stored using encrypted channels.',
   },
   {
     title: 'Secured Server Storage',
@@ -475,7 +479,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     category: 'general',
     question: 'How does Cleverbuck Systems protect sensitive client and patient data?',
     answer:
-      'We enforce end-to-end data encryption, secured centralized server storage (no local storage), strict role-based access controls, continuous employee data security training, and 24/7 CCTV surveillance across our Salem facility.',
+      'We use encrypted channels, secured centralized server storage (no local storage), strict role-based access controls, continuous employee data security training, and 24/7 CCTV surveillance across our Salem facility.',
   },
   {
     category: 'general',

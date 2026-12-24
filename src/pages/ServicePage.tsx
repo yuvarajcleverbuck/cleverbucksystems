@@ -1,9 +1,11 @@
 import React from 'react';
 import { PageId } from '../types';
-import { SERVICES_DATA, DATA_SECURITY_CONTROLS } from '../data/companyData';
+import { SERVICES_DATA, IMAGES } from '../data/companyData';
+import { FallbackImage } from '../components/FallbackImage';
+import { ProcessFlow } from '../components/ProcessFlow';
+import { SecurityShowcase } from '../components/SecurityShowcase';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
-  CheckCircle,
   FileText,
   Layers,
   ArrowRight,
@@ -13,7 +15,7 @@ import {
 } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { PageLink } from '../components/PageLink';
-import { StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
+import { SectionReveal, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 
 interface ServicePageProps {
   pageId: PageId;
@@ -65,7 +67,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
             text={service.summary}
             aside={
               <div className="rounded-2xl overflow-hidden border border-white/15 aspect-4/3">
-                <img src={service.heroImage} alt={service.title} className="w-full h-full object-cover" />
+                <FallbackImage src={service.heroImage} alt={service.title} loading="eager" className="drift w-full h-full object-cover" />
               </div>
             }
           >
@@ -138,77 +140,68 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
           </StaggerGrid>
         </div>
 
-        {/* Two-Column: Core Capabilities & Input Requirements */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-
-          {/* Capabilities */}
-          <div className="border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 bg-white">
-            <div className="flex items-center gap-2 mb-4">
-              <Layers className="w-5 h-5 text-[#0B7A73]" />
-              <h3 className="text-lg font-bold text-[#0F2C36]">
-                Core Scope &amp; Capabilities
-              </h3>
-            </div>
-            <ul className="space-y-3 text-xs sm:text-sm text-[#263445]">
-              {service.capabilities.map((cap, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <CheckCircle className="w-4 h-4 text-[#0B7A73] shrink-0 mt-0.5" />
-                  <span>{cap}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Input Requirements */}
-          <div className="border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 bg-[#F8FAFC]">
-            <div className="flex items-center gap-2 mb-4">
-              <FileCheck2 className="w-5 h-5 text-[#0B7A73]" />
-              <h3 className="text-lg font-bold text-[#0F2C36]">
-                What We Need to Get Started
-              </h3>
-            </div>
-            <ul className="space-y-3 text-xs sm:text-sm text-[#263445]">
-              {service.inputRequirements.map((req, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <CheckCircle className="w-4 h-4 text-[#667487] shrink-0 mt-0.5" />
-                  <span>{req}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-        </div>
-
-        {/* Data Security Strip */}
-        <div className="border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 bg-white mb-16">
-          <div className="flex items-center gap-2 mb-4">
-            <Lock className="w-5 h-5 text-[#0B7A73]" />
-            <h3 className="text-lg font-bold text-[#0F2C36]">
-              Cleverbuck Systems Data Security &amp; Governance
-            </h3>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {DATA_SECURITY_CONTROLS.map((ctrl, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                <span className="text-xs font-bold text-[#0F2C36] block mb-1">
-                  {ctrl.title}
+        {/* Core capabilities */}
+        <SectionReveal className="mb-16">
+          <h2 className="mb-6 text-2xl font-bold text-[#0F2C36]">Core Capabilities</h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {service.capabilities.map((cap) => (
+              <li key={cap} className="flex items-start gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-5 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E6F4F3] text-[#0B7A73]">
+                  <Layers className="w-4 h-4" aria-hidden="true" />
                 </span>
-                <span className="text-[11px] text-[#667487] leading-normal block">
-                  {ctrl.description}
-                </span>
+                <span className="text-sm leading-relaxed text-[#263445]">{cap}</span>
+              </li>
+            ))}
+          </ul>
+        </SectionReveal>
+
+        {service.id === 'rebar-services' && (
+          <div className="mb-16 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[[IMAGES.commercialRebar, 'Column and slab reinforcement on a building site'], [IMAGES.civilRebar, 'Bridge deck reinforcement on a civil project']].map(([src, alt]) => (
+              <div key={alt} className="aspect-[16/10] overflow-hidden rounded-2xl">
+                <FallbackImage src={src} alt={alt} className="h-full w-full object-cover" />
               </div>
             ))}
           </div>
-        </div>
+        )}
+
+        {/* What we need */}
+        <SectionReveal className="mb-16">
+          <h2 className="mb-6 flex items-center gap-2 text-2xl font-bold text-[#0F2C36]">
+            <FileCheck2 className="w-6 h-6 text-[#0B7A73]" aria-hidden="true" /> What We Need to Get Started
+          </h2>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {service.inputRequirements.map((req, idx) => (
+              <li key={req} className="flex items-start gap-3 rounded-2xl bg-white border border-[#E2E8F0] p-5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0F2C36] text-xs font-bold text-white">{idx + 1}</span>
+                <span className="text-sm leading-relaxed text-[#263445]">{req}</span>
+              </li>
+            ))}
+          </ol>
+        </SectionReveal>
+
+        {/* Process */}
+        <SectionReveal className="mb-16">
+          <h2 className="mb-8 text-2xl font-bold text-[#0F2C36]">How an Engagement Runs</h2>
+          <ProcessFlow />
+        </SectionReveal>
+
+        {/* Data security */}
+        <SectionReveal className="mb-16 rounded-3xl bg-[#0F2C36] p-6 sm:p-8">
+          <h2 className="mb-6 flex items-center gap-2 text-2xl font-bold text-white">
+            <Lock className="w-6 h-6 text-[#6FE3D8]" aria-hidden="true" /> Data Security
+          </h2>
+          <SecurityShowcase />
+        </SectionReveal>
 
         {/* Why It Matters Callout */}
         <div className="p-8 rounded-2xl bg-[#E6F4F3] border border-[#B5E0DC] mb-16">
           <div className="flex items-start gap-3">
             <ShieldCheck className="w-6 h-6 text-[#0B7A73] shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <h3 className="text-base font-bold text-[#0F2C36]">
+              <h2 className="text-base font-bold text-[#0F2C36]">
                 Operational Impact
-              </h3>
+              </h2>
               <p className="text-sm text-[#263445] leading-relaxed">
                 {service.whyItMatters}
               </p>
@@ -216,10 +209,27 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
           </div>
         </div>
 
+        {/* Related services: the rest of the same division, or the other specialist division */}
+        <div className="mb-16">
+          <h2 className="mb-4 text-xl font-bold text-[#0F2C36]">Related Services</h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {Object.values(SERVICES_DATA)
+              .filter((other) => other.category === service.category && other.id !== service.id)
+              .map((other) => (
+                <li key={other.id}>
+                  <PageLink page={other.id} onFollow={() => onNavigate(other.id)} className="group flex h-full items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-5 text-sm font-bold text-[#0F2C36] transition-colors hover:border-[#0B7A73]">
+                    {other.shortTitle}
+                    <ArrowRight className="w-4 h-4 shrink-0 text-[#0B7A73] transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </PageLink>
+                </li>
+              ))}
+          </ul>
+        </div>
+
         {/* Bottom CTA */}
         <div className="bg-[#0F2C36] rounded-2xl p-8 sm:p-10 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="space-y-1 text-center sm:text-left">
-            <h3 className="text-xl font-bold">Ready to Onboard a Dedicated Team?</h3>
+            <h2 className="text-xl font-bold">Ready to Onboard a Dedicated Team?</h2>
             <p className="text-xs text-white/75">
               Share your volume requirements or request a pilot engagement with Cleverbuck Systems.
             </p>

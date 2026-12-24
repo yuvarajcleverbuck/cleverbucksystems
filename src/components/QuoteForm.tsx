@@ -10,7 +10,7 @@ import { sendForm } from './sendForm';
 
 const MAX_FILE_MB = 20; // most email providers stop at about 25 MB
 const ALLOWED_FILE_TYPES = ['.pdf', '.dwg', '.dxf', '.zip', '.xlsx', '.doc', '.docx'];
-import { UploadCloud, CheckCircle2, AlertCircle, FileText, X, ArrowRight, Info } from 'lucide-react';
+import { UploadCloud, CheckCircle2, AlertCircle, FileText, X, ArrowRight, Info, Stethoscope, Building2 } from 'lucide-react';
 
 interface QuoteFormProps {
   initialCategory?: ServiceCategory;
@@ -218,8 +218,10 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
                 : 'border-[#E2E8F0] bg-white hover:border-[#CBD5E1]'
             }`}
           >
-            <span className="block text-sm font-bold text-[#0F2C36]">
+            <span className="flex items-center gap-2 text-sm font-bold text-[#0F2C36]">
+              <Stethoscope className="w-5 h-5 shrink-0 text-[#0B7A73]" aria-hidden="true" />
               Healthcare RCM Services
+              {serviceCategory === 'healthcare-rcm' && <CheckCircle2 className="ml-auto w-4 h-4 text-[#0B7A73]" aria-hidden="true" />}
             </span>
             <span className="block text-xs text-[#667487] mt-1">
               Medical billing, ICD-10/CPT coding, transcription, denial management &amp; payer support.
@@ -240,8 +242,10 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
                 : 'border-[#E2E8F0] bg-white hover:border-[#CBD5E1]'
             }`}
           >
-            <span className="block text-sm font-bold text-[#0F2C36]">
+            <span className="flex items-center gap-2 text-sm font-bold text-[#0F2C36]">
+              <Building2 className="w-5 h-5 shrink-0 text-[#0B7A73]" aria-hidden="true" />
               Real Estate Title &amp; Rebar Services
+              {serviceCategory === 'title-rebar' && <CheckCircle2 className="ml-auto w-4 h-4 text-[#0B7A73]" aria-hidden="true" />}
             </span>
             <span className="block text-xs text-[#667487] mt-1">
               US title abstracting &amp; examination, plus rebar take-offs, 2D shop drawings &amp; BBS.
@@ -346,9 +350,9 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
       ) : (
         <form onSubmit={handleSubmit} className="relative overflow-hidden p-6 sm:p-8 space-y-6" noValidate>
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-[#0F2C36]">
-              Project Details &amp; Volume Requirements
-            </h3>
+            <h2 className="text-lg font-bold text-[#0F2C36]">
+              Step 2: Project Details &amp; Volume Requirements
+            </h2>
             <p className="text-xs text-[#667487]">
               Provide your operational scope so our healthcare, title, or rebar leads can prepare an accurate proposal.
             </p>
@@ -362,6 +366,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
               </label>
               <input
                 id="quote-fullName"
+                aria-required="true"
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
@@ -400,6 +405,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
               </label>
               <input
                 id="quote-email"
+                aria-required="true"
                 type="email"
                 value={workEmail}
                 onChange={(e) => setWorkEmail(e.target.value)}
@@ -441,6 +447,9 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
               </label>
               <select
                 id="quote-type"
+                aria-required="true"
+                aria-invalid={!!errors.projectType}
+                aria-describedby={errors.projectType ? 'type-error' : undefined}
                 value={projectType}
                 onChange={(e) => setProjectType(e.target.value)}
                 className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-white text-[#263445] transition-colors ${
@@ -461,7 +470,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
                     ))}
               </select>
               {errors.projectType && (
-                <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
+                <p id="type-error" className="mt-1 text-xs text-rose-600 flex items-center gap-1">
                   <AlertCircle className="w-3.5 h-3.5" />
                   {errors.projectType}
                 </p>
@@ -493,6 +502,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
             </label>
             <textarea
               id="quote-scope"
+                aria-required="true"
               rows={4}
               value={scopeDescription}
               onChange={(e) => setScopeDescription(e.target.value)}
@@ -506,7 +516,9 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthc
               }`}
               aria-invalid={!!errors.scopeDescription}
               aria-describedby={errors.scopeDescription ? 'scope-error' : undefined}
+              maxLength={5000}
             />
+            <p className="mt-1 text-[11px] text-[#667487] text-right tabular-nums">{scopeDescription.length} / 5000 · at least 15 characters</p>
             {errors.scopeDescription && (
               <p id="scope-error" className="mt-1 text-xs text-rose-600 flex items-center gap-1">
                 <AlertCircle className="w-3.5 h-3.5" />

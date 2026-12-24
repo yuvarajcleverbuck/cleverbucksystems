@@ -43,3 +43,37 @@
 @media (prefers-reduced-motion: reduce) {
   .flow-line-x, .flow-line-y { animation: none; }
 }
+
+/* Slow drift behind the home hero */
+.ambient {
+  background: radial-gradient(560px circle at 15% 20%, rgba(11, 122, 115, 0.45), transparent 60%),
+    radial-gradient(480px circle at 85% 80%, rgba(111, 227, 216, 0.16), transparent 60%);
+  animation: ambient 18s ease-in-out infinite alternate;
+}
+@keyframes ambient { to { transform: translate3d(4%, -3%, 0) scale(1.08); } }
+
+/* Gentle movement on still pictures, on wide screens only */
+@media (min-width: 1024px) {
+  .drift { animation: drift 16s ease-in-out infinite alternate; }
+}
+@keyframes drift { to { transform: scale(1.08); } }
+
+/* Underline that grows under the desktop menu items */
+.main-nav > a, .main-nav > div > button { position: relative; }
+.main-nav > a::after, .main-nav > div > button::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: #0B7A73; transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease;
+}
+.main-nav > a:hover::after, .main-nav > a:focus-visible::after, .main-nav > a.font-semibold::after,
+.main-nav > div > button:hover::after, .main-nav > div > button.font-semibold::after { transform: scaleX(1); }
+
+/* 16px fields on phones, so iPhones don't zoom in when a field is tapped */
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient, .drift { animation: none; }
+  .main-nav > a::after, .main-nav > div > button::after { transition: none; }
+  * { scroll-behavior: auto !important; }
+}

@@ -1,14 +1,22 @@
 import React from 'react';
 import { PageId } from '../types';
-import { COMPANY_INFO, IMAGES, DATA_SECURITY_CONTROLS, FAQ_ITEMS } from '../data/companyData';
+import { COMPANY_INFO, FAQ_ITEMS } from '../data/companyData';
 import { FAQAccordion } from '../components/FAQAccordion';
 import { HeroServiceCarousel } from '../components/HeroServiceCarousel';
-import { ServiceTabs } from '../components/ServiceTabs';
+import { DivisionCards } from '../components/DivisionCards';
 import { IndustrySwitchboard } from '../components/IndustrySwitchboard';
 import { ProcessFlow } from '../components/ProcessFlow';
+import { SecurityShowcase } from '../components/SecurityShowcase';
 import { PageLink } from '../components/PageLink';
-import { HeroReveal, SectionReveal } from '../components/MotionPrimitives';
-import { ArrowRight, Lock } from 'lucide-react';
+import { HeroReveal, SectionReveal, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
+import { ArrowRight, Clock, ShieldCheck, Users, ClipboardCheck } from 'lucide-react';
+
+const CAPABILITIES = [
+  { icon: Users, value: '80+ Specialists', label: 'Salem operations center' },
+  { icon: Clock, value: '24/7 US Support', label: 'US time-zone alignment' },
+  { icon: ClipboardCheck, value: 'Multi-Tier Review', label: 'Supervisor quality checkpoints' },
+  { icon: ShieldCheck, value: 'Controlled Access', label: 'Role-based permissions and CCTV' },
+];
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
@@ -19,8 +27,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     <div className="w-full">
 
       {/* 1. Hero Section */}
-      <section className="relative bg-[#0F2C36] text-white overflow-hidden py-12 sm:py-16 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+      <section className="relative bg-[#0F2C36] text-white overflow-hidden py-12 sm:py-20 border-b border-white/10">
+        <div aria-hidden="true" className="ambient absolute -inset-10 pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
             {/* Left Content Column */}
@@ -36,11 +45,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15] text-balance">
-                Precision Outsourcing for Healthcare, Title &amp; Engineering Operations.
+                Precision That Powers Better Business Operations.
               </h1>
 
               <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl">
-                Cleverbuck Systems Pvt. Ltd. is a dedicated offshore IT and BPO delivery partner supporting healthcare providers and payers with <strong>medical billing, coding, transcription, and denial management</strong>, alongside 24/7 <strong>US real estate title support and rebar detailing services</strong>.
+                Delivering specialized healthcare RCM, US real estate title support and structural engineering services through disciplined teams, secure workflows and dependable execution.
               </p>
 
               {/* CTAs */}
@@ -61,22 +70,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </a>
               </div>
 
-              {/* Trust Indicators */}
-              <div className="pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs text-white/70">
-                <div>
-                  <span className="block font-semibold text-white text-sm">80+ Domain Specialists</span>
-                  <span className="text-white/60">Salem Operations Center</span>
-                </div>
-                <div>
-                  <span className="block font-semibold text-white text-sm">24/7 US Support</span>
-                  <span className="text-white/60">Toll-Free {COMPANY_INFO.usPhoneDisplay}</span>
-                </div>
-                <div>
-                  <span className="block font-semibold text-white text-sm">Protected Infrastructure</span>
-                  <span className="text-white/60">Encrypted &amp; CCTV Monitored</span>
-                </div>
-              </div>
-
             </HeroReveal>
 
             {/* Right Focal Carrier / Dynamic Service Carousel */}
@@ -88,89 +81,84 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 2. All three divisions in one place */}
-      <section id="services-overview" className="scroll-mt-28 py-16 bg-[#F5F7FA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <SectionReveal className="max-w-2xl mx-auto text-center mb-10 space-y-2">
-            <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">Core Practice Areas</div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2C36] tracking-tight text-balance">Focused Outsourcing Across Healthcare RCM &amp; Specialized US Support</h2>
-            <p className="text-sm text-[#667487] leading-relaxed">Cleverbuck Systems operates dedicated service teams with deep domain expertise, clear quality checkpoints, and zero cross-contamination between client environments.</p>
+      {/* 2. Company introduction and how the teams operate */}
+      <section className="py-16 bg-white border-b border-[#E2E8F0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <SectionReveal className="lg:col-span-5 space-y-3">
+            <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">Who We Are</div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2C36] tracking-tight text-balance">Dependable Offshore Delivery from Salem</h2>
+            <p className="text-sm text-[#667487] leading-relaxed">
+              {COMPANY_INFO.name} delivers offshore IT and business process outsourcing to clients across the United States and global markets.
+            </p>
+            <PageLink page="about" onFollow={() => onNavigate('about')} className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B7A73] hover:text-[#08615B]">
+              About the company <ArrowRight className="w-4 h-4" />
+            </PageLink>
           </SectionReveal>
-          <ServiceTabs onNavigate={onNavigate} />
+          <StaggerGrid className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {CAPABILITIES.map(({ icon: Icon, value, label }) => (
+              <StaggerItem key={label} className="flex items-center gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E6F4F3] text-[#0B7A73]">
+                  <Icon className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-base font-bold text-[#0F2C36]">{value}</span>
+                  <span className="block text-xs text-[#667487]">{label}</span>
+                </span>
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
         </div>
       </section>
 
-      {/* 3. Industries */}
+      {/* 3. The three divisions */}
+      <section id="services-overview" className="scroll-mt-28 py-16 bg-[#F5F7FA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <SectionReveal className="max-w-2xl mx-auto text-center mb-10 space-y-2">
+            <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">Core Services</div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2C36] tracking-tight text-balance">Three Specialized Divisions</h2>
+          </SectionReveal>
+          <DivisionCards onNavigate={onNavigate} />
+        </div>
+      </section>
+
+      {/* 4. Industries */}
       <section className="py-16 bg-white border-y border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <SectionReveal className="max-w-2xl mx-auto text-center mb-10 space-y-2">
-            <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">Clients Served</div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2C36] tracking-tight text-balance">Industries &amp; Organizations We Support</h2>
-            <p className="text-sm text-[#667487] leading-relaxed">We serve healthcare organizations, payers, title agencies, and construction firms with dedicated workflows tailored to each sector&apos;s compliance and turnaround standards.</p>
+            <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">Industry Expertise</div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2C36] tracking-tight text-balance">Who We Support</h2>
+            <p className="text-sm text-[#667487] leading-relaxed">Choose your organisation type to see the services that fit.</p>
           </SectionReveal>
           <IndustrySwitchboard onNavigate={onNavigate} />
         </div>
       </section>
 
-      {/* 4. How We Work */}
+      {/* 5. How We Work */}
       <section className="py-16 bg-[#F5F7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <SectionReveal className="max-w-2xl mx-auto text-center mb-10 space-y-2">
-            <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">Operating Methodology</div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2C36] tracking-tight text-balance">How We Work</h2>
-            <p className="text-sm text-[#667487] leading-relaxed">A transparent four-stage onboarding and delivery process designed for rapid deployment, data security, and reliable SLA execution.</p>
+            <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">Process</div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2C36] tracking-tight text-balance">From Onboarding to Delivery</h2>
           </SectionReveal>
           <ProcessFlow />
         </div>
       </section>
 
-      {/* 5. Data Security & Infrastructure Standards */}
+      {/* 6. Security and quality */}
       <section className="py-16 bg-[#0F2C36] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="text-xs font-semibold text-[#6FE3D8] uppercase tracking-wider">
-                Data Security &amp; Governance
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                Enterprise Data Protection &amp; Quality Assurance
-              </h2>
-              <p className="text-sm text-white/80 leading-relaxed">
-                Handling sensitive patient health information, real estate records, and proprietary structural drawings demands disciplined physical and digital safeguards across every shift at our Salem operations center.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 text-xs text-white/85">
-                {DATA_SECURITY_CONTROLS.map((ctrl, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-lg p-3.5">
-                    <Lock className="w-4 h-4 text-[#6FE3D8] shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-semibold text-white block mb-0.5">{ctrl.title}</span>
-                      <span className="text-white/70 leading-relaxed">{ctrl.description}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#091E26] aspect-4/3">
-                <img
-                  src={IMAGES.dataSecurity}
-                  alt="Cleverbuck Systems secured server room and access-controlled operations center"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  onError={(e) => {
-                    (e.target as HTMLElement).style.display = 'none';
-                  }}
-                />
-              </div>
-            </div>
-          </div>
+          <SectionReveal className="max-w-2xl mb-8 space-y-2">
+            <div className="text-xs font-semibold text-[#6FE3D8] uppercase tracking-wider">Security &amp; Quality</div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">How We Protect Your Information</h2>
+            <p className="text-sm text-white/80 leading-relaxed">
+              Patient information, property records and drawings are handled under physical and digital safeguards at our Salem operations center.
+            </p>
+          </SectionReveal>
+          <SecurityShowcase />
         </div>
       </section>
 
-      {/* 6. FAQ Section */}
+      {/* 7. FAQ Section */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-8">
           <div className="text-center mb-12 space-y-2">
@@ -189,13 +177,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 7. Contact CTA Banner */}
+      {/* 8. Contact CTA Banner */}
       <section className="py-16 bg-[#F5F7FA] border-t border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="bg-[#0F2C36] rounded-2xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-md">
             <div className="space-y-3 max-w-2xl text-center md:text-left">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                Ready to Scale Your Operations Team?
+                Let’s Discuss Your Requirements
               </h2>
               <p className="text-sm text-white/80 leading-relaxed">
                 Request a tailored service proposal for medical billing and coding, schedule a pilot for US title research, or send structural drawings for rebar estimation.

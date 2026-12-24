@@ -119,9 +119,9 @@ export const ContactForm: React.FC<{ onNavigate: (page: PageId) => void }> = ({ 
       noValidate
     >
       <div>
-        <h3 className="text-lg font-bold text-[#0F2C36]">Send Direct Message</h3>
+        <h2 className="text-lg font-bold text-[#0F2C36]">Send Direct Message</h2>
         <p className="text-xs text-[#667487] mt-0.5">
-          Questions about medical billing, coding capacity, title search turnaround, or rebar deliverables?
+          Questions about medical billing, coding capacity, title search turnaround, or rebar deliverables? Fields marked <span className="text-rose-500">*</span> are required.
         </p>
       </div>
 
@@ -132,6 +132,9 @@ export const ContactForm: React.FC<{ onNavigate: (page: PageId) => void }> = ({ 
           </label>
           <input
             id="contact-name"
+            aria-required="true"
+            aria-invalid={!!errors.fullName}
+            aria-describedby={errors.fullName ? 'contact-name-error' : undefined}
             type="text"
             autoComplete="name"
             value={fullName}
@@ -142,7 +145,7 @@ export const ContactForm: React.FC<{ onNavigate: (page: PageId) => void }> = ({ 
             }`}
           />
           {errors.fullName && (
-            <p className="text-xs text-rose-600 mt-1 flex items-center gap-1">
+            <p id="contact-name-error" className="text-xs text-rose-600 mt-1 flex items-center gap-1">
               <AlertCircle className="w-3 h-3" />
               {errors.fullName}
             </p>
@@ -155,6 +158,9 @@ export const ContactForm: React.FC<{ onNavigate: (page: PageId) => void }> = ({ 
           </label>
           <input
             id="contact-email"
+            aria-required="true"
+            aria-invalid={!!errors.workEmail}
+            aria-describedby={errors.workEmail ? 'contact-email-error' : undefined}
             type="email"
             autoComplete="email"
             value={workEmail}
@@ -165,7 +171,7 @@ export const ContactForm: React.FC<{ onNavigate: (page: PageId) => void }> = ({ 
             }`}
           />
           {errors.workEmail && (
-            <p className="text-xs text-rose-600 mt-1 flex items-center gap-1">
+            <p id="contact-email-error" className="text-xs text-rose-600 mt-1 flex items-center gap-1">
               <AlertCircle className="w-3 h-3" />
               {errors.workEmail}
             </p>
@@ -215,20 +221,25 @@ export const ContactForm: React.FC<{ onNavigate: (page: PageId) => void }> = ({ 
         </label>
         <textarea
           id="contact-msg"
+            aria-required="true"
+            aria-invalid={!!errors.message}
+            aria-describedby={errors.message ? 'contact-msg-error' : undefined}
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Share your operational questions, monthly claim/order volume, or preferred meeting time."
+          maxLength={4000}
           className={`w-full px-3.5 py-2 text-sm rounded-lg border bg-white ${
             errors.message ? 'border-rose-500 bg-rose-50/20' : 'border-[#CBD5E1] focus:border-[#0B7A73]'
           }`}
         />
         {errors.message && (
-          <p className="text-xs text-rose-600 mt-1 flex items-center gap-1">
+          <p id="contact-msg-error" className="text-xs text-rose-600 mt-1 flex items-center gap-1">
             <AlertCircle className="w-3 h-3" />
             {errors.message}
           </p>
         )}
+        <p className="mt-1 text-[11px] text-[#667487] text-right tabular-nums">{message.length} / 4000</p>
       </div>
 
       <input

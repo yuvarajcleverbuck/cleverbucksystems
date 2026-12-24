@@ -56,7 +56,7 @@ const CAROUSEL_SLIDES: CarouselSlide[] = [
     description:
       'Root-cause denial appeals alongside paper-to-EDI 837 conversion, contract repricing, and auto-adjudication.',
     ctaLabel: 'Explore Payer & Denials',
-    image: IMAGES.dataSecurity,
+    image: IMAGES.healthcareRcm,
     alt: 'Secured healthcare operations server and claims processing center',
   },
   {
@@ -274,7 +274,7 @@ export const HeroServiceCarousel: React.FC<HeroServiceCarouselProps> = ({ onNavi
                   src={slide.image}
                   alt={slide.alt}
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  className={`w-full h-full object-cover ${index === activeIndex ? 'drift' : ''}`}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   onError={() =>
                     setFailedImages((prev) => ({

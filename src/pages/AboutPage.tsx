@@ -1,22 +1,18 @@
 import React from 'react';
 import { PageId } from '../types';
 import { COMPANY_INFO, IMAGES, DATA_SECURITY_CONTROLS } from '../data/companyData';
-import { EmailLink } from '../components/EmailLink';
+import { FallbackImage } from '../components/FallbackImage';
+import { GlobalPresence } from '../components/GlobalPresence';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   ShieldCheck,
-  Building,
-  MapPin,
-  Clock,
   ArrowRight,
   Users,
   Lock,
-  Phone,
-  Mail,
 } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { PageLink } from '../components/PageLink';
-import { StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
+import { SectionReveal, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 
 interface AboutPageProps {
   onNavigate: (page: PageId) => void;
@@ -70,115 +66,23 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
           <div className="lg:col-span-5">
             <div className="rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-sm bg-white">
-              <img
-                src={IMAGES.heroOperations}
-                alt="Cleverbuck Systems operations floor in Salem, Tamil Nadu"
-                referrerPolicy="no-referrer"
-                className="w-full h-80 object-cover"
-                loading="lazy"
-                onError={(e) => {
-                  (e.target as HTMLElement).style.display = 'none';
-                }}
-              />
+              <FallbackImage src={IMAGES.heroOperations} alt="Representative image of an outsourcing operations floor" className="w-full h-80 object-cover" />
               <div className="p-4 bg-[#F8FAFC] border-t border-[#E2E8F0] text-xs text-[#667487]">
-                Crosstown Square Operations Center · Salem, Tamil Nadu, India.
+                Representative image. Our operations center is at Crosstown Square, Salem, Tamil Nadu.
               </div>
             </div>
           </div>
         </div>
 
         {/* Operations Center & US Support Desk */}
-        <div className="border border-[#E2E8F0] rounded-2xl p-8 bg-white mb-16 shadow-xs">
+        <SectionReveal className="mb-16">
           <div className="max-w-2xl mb-8 space-y-2">
-            <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">
-              Global Delivery Model
-            </div>
-            <h2 className="text-2xl font-bold text-[#0F2C36]">
-              Operations Center &amp; North America Support Desk
-            </h2>
-            <p className="text-sm text-[#667487] leading-relaxed">
-              Our 24/7 shift architecture pairs seamless US time-zone communication with high-capacity offshore execution.
-            </p>
+            <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">Global Delivery Model</div>
+            <h2 className="text-2xl font-bold text-[#0F2C36]">Where We Work From, and How to Reach Us</h2>
+            <p className="text-sm text-[#667487] leading-relaxed">{COMPANY_INFO.operatingHours}</p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-            {/* Salem Delivery Center */}
-            <div className="p-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#E6F4F3] text-[#0B7A73] flex items-center justify-center">
-                  <Building className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-[#0F2C36]">
-                    {COMPANY_INFO.headquarters.label}
-                  </h3>
-                  <span className="text-xs text-[#667487]">Healthcare RCM, Title &amp; Rebar Facility</span>
-                </div>
-              </div>
-
-              <p className="text-xs text-[#263445] leading-relaxed">
-                Our secure operations campus in Salem houses dedicated teams for medical billing, clinical coding, transcription, US title research, and CAD rebar detailing.
-              </p>
-
-              <div className="pt-2 border-t border-[#E2E8F0] space-y-1.5 text-xs text-[#667487]">
-                <div className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-[#0B7A73] shrink-0 mt-0.5" />
-                  <span>
-                    <strong>{COMPANY_INFO.headquarters.company}</strong><br />
-                    {COMPANY_INFO.headquarters.street}<br />
-                    {COMPANY_INFO.headquarters.cityStateZip}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 pt-1">
-                  <Phone className="w-4 h-4 text-[#0B7A73]" />
-                  <a href={`tel:${COMPANY_INFO.indiaPhoneRaw}`} className="hover:underline text-[#0F2C36] tabular-nums">
-                    {COMPANY_INFO.indiaPhoneDisplay}
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* US Support Desk */}
-            <div className="p-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#E6F4F3] text-[#0B7A73] flex items-center justify-center">
-                  <Clock className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-[#0F2C36]">
-                    {COMPANY_INFO.usSupportDesk.label}
-                  </h3>
-                  <span className="text-xs text-[#667487]">Client Liaison &amp; 24/7 Escalation</span>
-                </div>
-              </div>
-
-              <p className="text-xs text-[#263445] leading-relaxed">
-                Dedicated toll-free US client communications ensuring immediate responsiveness for medical practices, payer accounts, title officers, and engineering teams.
-              </p>
-
-              <div className="pt-2 border-t border-[#E2E8F0] space-y-1.5 text-xs text-[#667487]">
-                <div className="flex items-center gap-2 pt-1">
-                  <Phone className="w-4 h-4 text-[#0B7A73]" />
-                  <a href={`tel:${COMPANY_INFO.usPhoneRaw}`} className="hover:underline text-[#0F2C36] tabular-nums font-medium">
-                    US Toll-Free: {COMPANY_INFO.usPhoneDisplay}
-                  </a>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#0B7A73]" />
-                  <EmailLink to={COMPANY_INFO.salesEmail} className="hover:underline text-[#0F2C36]">
-                    {COMPANY_INFO.salesEmail}
-                  </EmailLink>
-                </div>
-                <div className="flex items-center gap-2 pt-1">
-                  <Clock className="w-4 h-4 text-[#0B7A73]" />
-                  <span>{COMPANY_INFO.operatingHours}</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
+          <GlobalPresence />
+        </SectionReveal>
 
         {/* Security & Core Principles */}
         <div className="mb-16">
@@ -217,7 +121,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         {/* CTA */}
         <div className="bg-[#0F2C36] rounded-2xl p-8 sm:p-10 text-white flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center sm:text-left">
-            <h3 className="text-xl font-bold">Partner with Cleverbuck Systems</h3>
+            <h2 className="text-xl font-bold">Partner with Cleverbuck Systems</h2>
             <p className="text-xs text-white/75">
               Discuss your healthcare RCM, title support, or rebar detailing requirements with our leadership team.
             </p>

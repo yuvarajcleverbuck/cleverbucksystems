@@ -41,9 +41,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
             {/* Quick Contact Card */}
             <div className="bg-[#0F2C36] text-white rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
-              <h3 className="text-base font-bold text-white uppercase tracking-wider border-b border-white/10 pb-3">
+              <h2 className="text-base font-bold text-white uppercase tracking-wider border-b border-white/10 pb-3">
                 Direct Communication
-              </h3>
+              </h2>
 
               <div className="space-y-4 text-sm text-white/90">
                 <div className="flex items-start gap-3">

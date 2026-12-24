@@ -35,7 +35,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
             setActiveFilter('all');
             setOpenIndices([0]);
           }}
-          className={`flex-1 py-1.5 px-3 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+          className={`flex-1 py-1.5 px-1 sm:px-3 text-xs font-semibold rounded-md transition-colors sm:whitespace-nowrap ${
             activeFilter === 'all'
               ? 'bg-white text-[#0F2C36] shadow-xs'
               : 'text-[#667487] hover:text-[#0F2C36]'
@@ -49,7 +49,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
             setActiveFilter('healthcare');
             setOpenIndices([0]);
           }}
-          className={`flex-1 py-1.5 px-3 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+          className={`flex-1 py-1.5 px-1 sm:px-3 text-xs font-semibold rounded-md transition-colors sm:whitespace-nowrap ${
             activeFilter === 'healthcare'
               ? 'bg-white text-[#0F2C36] shadow-xs'
               : 'text-[#667487] hover:text-[#0F2C36]'
@@ -63,7 +63,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
             setActiveFilter('title-rebar');
             setOpenIndices([0]);
           }}
-          className={`flex-1 py-1.5 px-3 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+          className={`flex-1 py-1.5 px-1 sm:px-3 text-xs font-semibold rounded-md transition-colors sm:whitespace-nowrap ${
             activeFilter === 'title-rebar'
               ? 'bg-white text-[#0F2C36] shadow-xs'
               : 'text-[#667487] hover:text-[#0F2C36]'

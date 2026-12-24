@@ -4,6 +4,7 @@ import { PageLink } from './PageLink';
 import { COMPANY_INFO } from '../data/companyData';
 import { EmailLink } from './EmailLink';
 import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 
 interface HeaderProps {
   currentPage: PageId;
@@ -35,6 +36,16 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const closeMenus = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setHealthcareMenuOpen(false);
+      setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeMenus);
+    return () => window.removeEventListener('keydown', closeMenus);
   }, []);
 
   const handleNavClick = (page: PageId) => {
@@ -105,7 +116,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
 
           {/* Zone 2: Clean single-line navigation links */}
           <nav
-            className="hidden lg:flex items-center gap-4 xl:gap-7 text-sm font-medium text-[#263445]"
+            className="main-nav hidden lg:flex items-center gap-4 xl:gap-7 text-sm font-medium text-[#263445]"
             aria-label="Main Navigation"
           >
             <PageLink
@@ -146,8 +157,14 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                 />
               </button>
 
+              <AnimatePresence>
               {healthcareMenuOpen && (
-                <div className="absolute top-full left-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-[#E2E8F0] p-2 z-50">
+                <motion.div
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18 }}
+                  className="absolute top-full left-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-[#E2E8F0] p-2 z-50">
                   <div className="px-3 py-2 text-xs font-semibold text-[#667487] uppercase tracking-wider border-b border-[#F1F5F9]">
                     Healthcare Revenue Cycle
                   </div>
@@ -201,8 +218,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       </span>
                     </PageLink>
                   </div>
-                </div>
+                </motion.div>
               )}
+              </AnimatePresence>
             </div>
 
             {/* Title Services (Separate Menu Item) */}
@@ -273,8 +291,14 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
         </div>
 
         {/* Mobile Navigation Drawer */}
+        <AnimatePresence>
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-t border-[#E2E8F0] px-4 pt-3 pb-6 shadow-xl max-h-[85vh] overflow-y-auto">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden bg-white border-t border-[#E2E8F0] px-4 pt-3 pb-6 shadow-xl max-h-[85vh] overflow-y-auto">
             <div className="flex flex-col space-y-1">
               <PageLink
                 page="home"
@@ -365,8 +389,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                 </PageLink>
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </header>
     </>
   );
