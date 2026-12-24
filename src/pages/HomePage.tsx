@@ -89,7 +89,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 2. All three divisions in one place */}
-      <section id="services-overview" className="scroll-mt-24 py-16 bg-[#F5F7FA]">
+      <section id="services-overview" className="scroll-mt-28 py-16 bg-[#F5F7FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <SectionReveal className="max-w-2xl mx-auto text-center mb-10 space-y-2">
             <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">Core Practice Areas</div>

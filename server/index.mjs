@@ -28,7 +28,7 @@ const DIST = path.join(ROOT, 'dist');
 // public GitHub repository. Free ngrok links and localhost can't be used: ngrok shows Gmail a warning page instead of the image.
 const LOGO_FILE = path.join(ROOT, 'public', 'assets', 'aistudio', 'cleverbuck-logo.png'); // only used for the test-mode preview
 const LOGO_PATH = '/assets/aistudio/cleverbuck-logo.png';
-const FALLBACK_LOGO_URL = 'https://raw.githubusercontent.com/yuvarajcleverbuck/cleverbucksystems/ac9e45755c3e8820a9f9c205174f67c810d6565b/public/assets/aistudio/image_f2e9363f.png';
+const FALLBACK_LOGO_URL = 'https://raw.githubusercontent.com/yuvarajcleverbuck/cleverbucksystems/main/public/assets/aistudio/cleverbuck-logo.png?v=2';
 const logoFor = (req) => {
   if (env.LOGO_URL) return { src: env.LOGO_URL };
   const host = String(req.get('host') || '');
@@ -37,7 +37,7 @@ const logoFor = (req) => {
 };
 
 // Top of both emails: the logo centred on white, then a navy band with the title
-const header = (logoSrc, kicker, title, sub) => `${logoSrc ? `<div style="padding:22px 28px;text-align:center;background:#fff"><img src="${logoSrc}" alt="Cleverbuck Systems" height="88" style="display:inline-block;height:88px;width:auto;border:0"></div>` : ''}
+const header = (logoSrc, kicker, title, sub) => `${logoSrc ? `<div style="padding:22px 28px;text-align:center;background:#fff"><img src="${logoSrc}" alt="Cleverbuck Systems" height="120" style="display:inline-block;height:120px;width:auto;border:0"></div>` : ''}
   <div style="background:#0F2C36;padding:20px 28px;text-align:center">
     <div style="color:#6FE3D8;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700">${kicker}</div>
     <div style="color:#ffffff;font-size:22px;font-weight:700;margin-top:6px;line-height:1.3">${title}</div>

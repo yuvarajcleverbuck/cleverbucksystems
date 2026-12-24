@@ -86,7 +86,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
 
       {/* Main Top Bar: 3 zones separated by gap-8 */}
       <header className="sticky top-0 z-40 bg-white border-b border-[#E2E8F0] shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 sm:h-24 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-[88px] sm:h-28 flex items-center justify-between gap-3 xl:gap-8">
 
           {/* Zone 1: Brand Logo */}
           <PageLink
@@ -99,13 +99,13 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
               src="/assets/aistudio/cleverbuck-logo.png"
               alt="Cleverbuck Systems"
               referrerPolicy="no-referrer"
-              className="h-16 sm:h-20 w-auto object-contain shrink-0"
+              className="h-[84px] sm:h-[108px] w-auto object-contain shrink-0"
             />
           </PageLink>
 
           {/* Zone 2: Clean single-line navigation links */}
           <nav
-            className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#263445]"
+            className="hidden lg:flex items-center gap-4 xl:gap-7 text-sm font-medium text-[#263445]"
             aria-label="Main Navigation"
           >
             <PageLink
