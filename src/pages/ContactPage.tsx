@@ -23,8 +23,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
         <div className="mt-2 mb-10">
           <PageHero
-            eyebrow="Offices & Communication"
-            title="Contact Cleverbuck Systems"
+            eyebrow="Contact Cleverbuck Systems"
+            title="Let’s Move Your Business Forward."
             text="Connect with our healthcare revenue cycle leads, real estate title coordinators, or rebar detailing desk. Reach our US toll-free support line or Salem operations center directly."
           />
         </div>

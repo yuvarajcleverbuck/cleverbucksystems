@@ -32,8 +32,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         {/* Hero Header */}
         <div className="mt-2 mb-12">
           <PageHero
-            eyebrow="Company Profile & Infrastructure"
-            title="About Cleverbuck Systems Pvt. Ltd."
+            eyebrow="About Cleverbuck Systems Pvt. Ltd."
+            title="Disciplined People Behind Every Deliverable."
             text="An offshore IT outsourcing and BPO provider in Salem, Tamil Nadu, delivering specialized healthcare revenue cycle management, US real estate title support, and rebar engineering services."
           >
             <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
@@ -78,7 +78,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         <SectionReveal className="mb-16">
           <div className="max-w-2xl mb-8 space-y-2">
             <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">Global Delivery Model</div>
-            <h2 className="text-2xl font-bold text-[#0F2C36]">Where We Work From, and How to Reach Us</h2>
+            <h2 className="text-2xl font-bold text-[#0F2C36]">One Delivery Center. A Clear Line to Your Team.</h2>
             <p className="text-sm text-[#667487] leading-relaxed">{COMPANY_INFO.operatingHours}</p>
           </div>
           <GlobalPresence />
@@ -88,10 +88,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         <div className="mb-16">
           <div className="max-w-2xl mb-8 space-y-2">
             <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">
-              Security &amp; Compliance
+              Six Pillars of Data Protection
             </div>
             <h2 className="text-2xl font-bold text-[#0F2C36]">
-              Six Pillars of Data Protection
+              Your Operations. Protected at Every Step.
             </h2>
           </div>
 
@@ -121,7 +121,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         {/* CTA */}
         <div className="bg-[#0F2C36] rounded-2xl p-8 sm:p-10 text-white flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center sm:text-left">
-            <h2 className="text-xl font-bold">Partner with Cleverbuck Systems</h2>
+            <h2 className="text-xl font-bold">Let’s Move Your Business Forward.</h2>
             <p className="text-xs text-white/75">
               Discuss your healthcare RCM, title support, or rebar detailing requirements with our leadership team.
             </p>

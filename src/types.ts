@@ -19,6 +19,8 @@ export interface ServiceDetail {
   category: ServiceCategory;
   title: string;
   shortTitle: string;
+  headline: string;
+  highlights?: { name: string; headline: string; text: string }[];
   kicker: string;
   summary: string;
   heroImage: string;

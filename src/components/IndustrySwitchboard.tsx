@@ -63,7 +63,8 @@ export const IndustrySwitchboard: React.FC<{ onNavigate: (page: PageId) => void 
           <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0B7A73] text-white shadow-lg">
             <ActiveIcon className="w-7 h-7" aria-hidden="true" />
           </span>
-          <h3 className="text-2xl font-bold text-balance">{active.name}</h3>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#6FE3D8]">{active.name}</p>
+          <h3 className="text-2xl font-bold text-balance">{active.headline}</h3>
           <p className="text-sm text-white/80 leading-relaxed">{active.description}</p>
           <ul className="flex flex-wrap gap-2">
             {services.map((page) => (

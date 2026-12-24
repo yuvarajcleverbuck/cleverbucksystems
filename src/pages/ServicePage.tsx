@@ -1,6 +1,7 @@
 import React from 'react';
 import { PageId } from '../types';
 import { SERVICES_DATA, IMAGES } from '../data/companyData';
+import { ServiceVisual } from '../components/ServiceVisual';
 import { FallbackImage } from '../components/FallbackImage';
 import { ProcessFlow } from '../components/ProcessFlow';
 import { SecurityShowcase } from '../components/SecurityShowcase';
@@ -62,8 +63,8 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
         <div className="mt-2 mb-12">
           <PageHero
             key={service.id}
-            eyebrow={service.kicker}
-            title={service.title}
+            eyebrow={service.title}
+            title={service.headline}
             text={service.summary}
             aside={
               <div className="rounded-2xl overflow-hidden border border-white/15 aspect-4/3">
@@ -91,10 +92,26 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
           </PageHero>
         </div>
 
+        <ServiceVisual key={service.id} serviceId={service.id} />
+
+        {service.highlights && (
+          <StaggerGrid className="mb-16 grid grid-cols-1 md:grid-cols-3 gap-4">
+            {service.highlights.map((item) => (
+              <StaggerItem key={item.name} className="h-full">
+                <article className="h-full rounded-2xl border border-t-4 border-[#E2E8F0] border-t-[#0B7A73] bg-white p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0B7A73]">{item.name}</p>
+                  <h2 className="mt-2 text-lg font-bold leading-snug text-[#0F2C36] text-balance">{item.headline}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#667487]">{item.text}</p>
+                </article>
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+        )}
+
         {/* Overview Section */}
         <div className="border-t border-[#E2E8F0] pt-12 mb-16">
           <div className="max-w-3xl space-y-4">
-            <h2 className="text-2xl font-bold text-[#0F2C36]">Service Overview</h2>
+            <h2 className="text-2xl font-bold text-[#0F2C36]">How We Approach the Work</h2>
             {service.overview.map((para, idx) => (
               <p key={idx} className="text-sm text-[#263445] leading-relaxed">
                 {para}
@@ -109,7 +126,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
             <div className="text-xs font-semibold text-[#0B7A73] uppercase tracking-wider">
               Output Specifications
             </div>
-            <h2 className="text-2xl font-bold text-[#0F2C36]">Standard Deliverables</h2>
+            <h2 className="text-2xl font-bold text-[#0F2C36]">What You Receive</h2>
             <p className="text-sm text-[#667487] mt-1">
               What your clinical, billing, title, or engineering teams receive throughout our engagement.
             </p>
@@ -142,7 +159,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
 
         {/* Core capabilities */}
         <SectionReveal className="mb-16">
-          <h2 className="mb-6 text-2xl font-bold text-[#0F2C36]">Core Capabilities</h2>
+          <h2 className="mb-6 text-2xl font-bold text-[#0F2C36]">What We Bring to the Work</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {service.capabilities.map((cap) => (
               <li key={cap} className="flex items-start gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-5 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lg">
@@ -182,14 +199,14 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
 
         {/* Process */}
         <SectionReveal className="mb-16">
-          <h2 className="mb-8 text-2xl font-bold text-[#0F2C36]">How an Engagement Runs</h2>
+          <h2 className="mb-8 text-2xl font-bold text-[#0F2C36]">From Clear Requirements to Confident Delivery.</h2>
           <ProcessFlow />
         </SectionReveal>
 
         {/* Data security */}
         <SectionReveal className="mb-16 rounded-3xl bg-[#0F2C36] p-6 sm:p-8">
           <h2 className="mb-6 flex items-center gap-2 text-2xl font-bold text-white">
-            <Lock className="w-6 h-6 text-[#6FE3D8]" aria-hidden="true" /> Data Security
+            <Lock className="w-6 h-6 text-[#6FE3D8]" aria-hidden="true" /> Your Operations. Protected at Every Step.
           </h2>
           <SecurityShowcase />
         </SectionReveal>
@@ -200,7 +217,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
             <ShieldCheck className="w-6 h-6 text-[#0B7A73] shrink-0 mt-0.5" />
             <div className="space-y-1">
               <h2 className="text-base font-bold text-[#0F2C36]">
-                Operational Impact
+                Why It Matters
               </h2>
               <p className="text-sm text-[#263445] leading-relaxed">
                 {service.whyItMatters}
@@ -211,7 +228,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
 
         {/* Related services: the rest of the same division, or the other specialist division */}
         <div className="mb-16">
-          <h2 className="mb-4 text-xl font-bold text-[#0F2C36]">Related Services</h2>
+          <h2 className="mb-4 text-xl font-bold text-[#0F2C36]">Connected Services</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {Object.values(SERVICES_DATA)
               .filter((other) => other.category === service.category && other.id !== service.id)
@@ -229,7 +246,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
         {/* Bottom CTA */}
         <div className="bg-[#0F2C36] rounded-2xl p-8 sm:p-10 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="space-y-1 text-center sm:text-left">
-            <h2 className="text-xl font-bold">Ready to Onboard a Dedicated Team?</h2>
+            <h2 className="text-xl font-bold">Put a Dedicated Team on Your Workload.</h2>
             <p className="text-xs text-white/75">
               Share your volume requirements or request a pilot engagement with Cleverbuck Systems.
             </p>

@@ -5,6 +5,36 @@ import { COMPANY_INFO } from '../data/companyData';
 import { EmailLink } from './EmailLink';
 import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { CORPORATE_EASE } from './MotionPrimitives';
+
+// Title and rebar each have one page, so their entries all open it
+const MOBILE_GROUPS: { label: string; links: [string, PageId][] }[] = [
+  {
+    label: 'Healthcare Revenue Cycle Management',
+    links: [
+      ['Medical Billing & RCM', 'medical-billing'],
+      ['Medical Coding Services', 'medical-coding'],
+      ['Medical Transcription', 'medical-transcription'],
+      ['Denial Management & Payer Support', 'denial-management'],
+    ],
+  },
+  {
+    label: 'Real Estate & Title Support',
+    links: [
+      ['Title Search', 'title-services'],
+      ['Title Abstracting', 'title-services'],
+      ['Title Examination', 'title-services'],
+    ],
+  },
+  {
+    label: 'Rebar Estimation & Detailing',
+    links: [
+      ['Quantity Take-offs', 'rebar-services'],
+      ['Shop Drawings', 'rebar-services'],
+      ['Bar Bending Schedules', 'rebar-services'],
+    ],
+  },
+];
 
 interface HeaderProps {
   currentPage: PageId;
@@ -47,6 +77,19 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
     window.addEventListener('keydown', closeMenus);
     return () => window.removeEventListener('keydown', closeMenus);
   }, []);
+
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+
+  // Open the group that holds the current page
+  useEffect(() => {
+    const current = MOBILE_GROUPS.find((group) => group.links.some(([, page]) => page === currentPage));
+    setOpenGroup((current ?? MOBILE_GROUPS[0]).label);
+  }, [currentPage]);
+
+  const mainLink = (page: PageId) =>
+    `block w-full text-left px-3 py-2.5 min-h-[44px] text-base font-semibold rounded-md hover:bg-[#F5F7FA] transition-colors ${
+      currentPage === page ? 'text-[#0B7A73] bg-[#E6F4F3]/60' : 'text-[#0F2C36]'
+    }`;
 
   const handleNavClick = (page: PageId) => {
     onNavigate(page);
@@ -178,7 +221,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                         Medical Billing &amp; RCM
                       </span>
                       <span className="text-xs text-[#667487] mt-0.5">
-                        Full-cycle billing, eligibility, clean claims &amp; A/R follow-up
+                        Every Claim. Carefully Managed.
                       </span>
                     </PageLink>
                     <PageLink
@@ -190,7 +233,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                         Medical Coding Services
                       </span>
                       <span className="text-xs text-[#667487] mt-0.5">
-                        ICD-10-CM, CPT, HCPCS, and DRG compliance coding
+                        Accuracy That Supports Better Outcomes.
                       </span>
                     </PageLink>
                     <PageLink
@@ -202,7 +245,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                         Medical Transcription
                       </span>
                       <span className="text-xs text-[#667487] mt-0.5">
-                        Physician dictations, SOAP notes, H&amp;Ps &amp; EHR formatting
+                        Clinical Information, Clearly Captured.
                       </span>
                     </PageLink>
                     <PageLink
@@ -214,7 +257,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                         Denial Management &amp; Payer Support
                       </span>
                       <span className="text-xs text-[#667487] mt-0.5">
-                        Claim appeals, paper-to-EDI conversion &amp; repricing
+                        Turning Denials Into Actionable Opportunities.
                       </span>
                     </PageLink>
                   </div>
@@ -290,107 +333,92 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
           </button>
         </div>
 
-        {/* Mobile Navigation Drawer */}
-        <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="lg:hidden bg-white border-t border-[#E2E8F0] px-4 pt-3 pb-6 shadow-xl max-h-[85vh] overflow-y-auto">
-            <div className="flex flex-col space-y-1">
-              <PageLink
-                page="home"
-                onFollow={() => handleNavClick('home')}
-                className="text-left px-3 py-2 text-base font-semibold text-[#0F2C36] rounded-md hover:bg-[#F5F7FA]"
-              >
-                Home
-              </PageLink>
-
-              <div className="pt-2 pb-1 px-3 text-xs font-semibold text-[#667487] uppercase tracking-wider">
-                Healthcare RCM Services
-              </div>
-              <PageLink
-                page="medical-billing"
-                onFollow={() => handleNavClick('medical-billing')}
-                className="text-left px-3 py-2 text-sm text-[#263445] hover:text-[#0B7A73] rounded-md hover:bg-[#F5F7FA]"
-              >
-                Medical Billing &amp; RCM
-              </PageLink>
-              <PageLink
-                page="medical-coding"
-                onFollow={() => handleNavClick('medical-coding')}
-                className="text-left px-3 py-2 text-sm text-[#263445] hover:text-[#0B7A73] rounded-md hover:bg-[#F5F7FA]"
-              >
-                Medical Coding Services
-              </PageLink>
-              <PageLink
-                page="medical-transcription"
-                onFollow={() => handleNavClick('medical-transcription')}
-                className="text-left px-3 py-2 text-sm text-[#263445] hover:text-[#0B7A73] rounded-md hover:bg-[#F5F7FA]"
-              >
-                Medical Transcription
-              </PageLink>
-              <PageLink
-                page="denial-management"
-                onFollow={() => handleNavClick('denial-management')}
-                className="text-left px-3 py-2 text-sm text-[#263445] hover:text-[#0B7A73] rounded-md hover:bg-[#F5F7FA]"
-              >
-                Denial Management &amp; Payer Support
-              </PageLink>
-
-              <div className="pt-3 pb-1 px-3 text-xs font-semibold text-[#667487] uppercase tracking-wider">
-                Title Services
-              </div>
-              <PageLink
-                page="title-services"
-                onFollow={() => handleNavClick('title-services')}
-                className="text-left px-3 py-2 text-sm text-[#263445] hover:text-[#0B7A73] rounded-md hover:bg-[#F5F7FA]"
-              >
-                Real Estate &amp; Title Support
-              </PageLink>
-
-              <div className="pt-3 pb-1 px-3 text-xs font-semibold text-[#667487] uppercase tracking-wider">
-                Rebar Services
-              </div>
-              <PageLink
-                page="rebar-services"
-                onFollow={() => handleNavClick('rebar-services')}
-                className="text-left px-3 py-2 text-sm text-[#263445] hover:text-[#0B7A73] rounded-md hover:bg-[#F5F7FA]"
-              >
-                Rebar Estimation &amp; Detailing
-              </PageLink>
-
-              <div className="pt-3 border-t border-[#F1F5F9]">
-                <PageLink
-                  page="about"
-                  onFollow={() => handleNavClick('about')}
-                  className="w-full text-left px-3 py-2 text-base font-semibold text-[#0F2C36] rounded-md hover:bg-[#F5F7FA]"
-                >
-                  About Us
+        {/* Tablet & mobile drawer: each service group opens and closes */}
+        <AnimatePresence initial={false}>
+          {mobileMenuOpen && (
+            <motion.nav
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.24, ease: CORPORATE_EASE }}
+              aria-label="Mobile Navigation"
+              className="lg:hidden bg-white border-t border-[#E2E8F0] px-4 pt-3 pb-6 shadow-xl max-h-[75vh] overflow-y-auto"
+            >
+              <div className="flex flex-col space-y-1">
+                <PageLink page="home" onFollow={() => handleNavClick('home')} className={mainLink('home')}>
+                  Home
                 </PageLink>
-                <PageLink
-                  page="contact"
-                  onFollow={() => handleNavClick('contact')}
-                  className="w-full text-left px-3 py-2 text-base font-semibold text-[#0F2C36] rounded-md hover:bg-[#F5F7FA]"
-                >
-                  Contact Us
-                </PageLink>
-              </div>
 
-              <div className="pt-4 px-3">
-                <PageLink
-                  page="quote"
-                  onFollow={() => handleNavClick('quote')}
-                  className="w-full py-3 px-4 text-center font-semibold text-white bg-[#0B7A73] rounded-lg shadow-sm"
-                >
-                  Request a Quote
-                </PageLink>
+                {MOBILE_GROUPS.map((group) => {
+                  const open = openGroup === group.label;
+                  const active = group.links.some(([, page]) => page === currentPage);
+                  return (
+                    <div key={group.label} className="border-t border-[#F1F5F9] pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setOpenGroup(open ? null : group.label)}
+                        aria-expanded={open}
+                        className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 min-h-[44px] text-left rounded-md hover:bg-[#F5F7FA] transition-colors ${
+                          active ? 'text-[#0B7A73]' : 'text-[#0F2C36]'
+                        }`}
+                      >
+                        <span className="text-sm font-semibold leading-snug">{group.label}</span>
+                        <ChevronDown
+                          className={`w-4 h-4 shrink-0 transition-transform duration-200 ${open ? 'rotate-180 text-[#0B7A73]' : 'text-[#667487]'}`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {open && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.2, ease: CORPORATE_EASE }}
+                            className="overflow-hidden"
+                          >
+                            <div className="pl-3 pr-1 pb-2 flex flex-col space-y-1">
+                              {group.links.map(([name, page]) => (
+                                <PageLink
+                                  key={name}
+                                  page={page}
+                                  onFollow={() => handleNavClick(page)}
+                                  className={`text-left px-3 py-2.5 min-h-[44px] text-sm rounded-md hover:bg-[#F5F7FA] leading-snug ${
+                                    currentPage === page && group.links.filter(([, p]) => p === page).length === 1 ? 'text-[#0B7A73] font-semibold bg-[#E6F4F3]/60' : 'text-[#263445] hover:text-[#0B7A73]'
+                                  }`}
+                                >
+                                  {name}
+                                </PageLink>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+
+                <div className="pt-2 border-t border-[#F1F5F9] space-y-1">
+                  <PageLink page="about" onFollow={() => handleNavClick('about')} className={mainLink('about')}>
+                    About
+                  </PageLink>
+                  <PageLink page="contact" onFollow={() => handleNavClick('contact')} className={mainLink('contact')}>
+                    Contact
+                  </PageLink>
+                </div>
+
+                <div className="pt-4 px-3">
+                  <PageLink
+                    page="quote"
+                    onFollow={() => handleNavClick('quote')}
+                    className="block w-full py-3 px-4 min-h-[44px] text-center font-semibold text-white bg-[#0B7A73] hover:bg-[#08615B] rounded-lg shadow-sm"
+                  >
+                    Request a Quote
+                  </PageLink>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        )}
+            </motion.nav>
+          )}
         </AnimatePresence>
       </header>
     </>

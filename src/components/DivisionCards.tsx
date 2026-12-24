@@ -9,6 +9,7 @@ import { StaggerGrid, StaggerItem } from './MotionPrimitives';
 const DIVISIONS: {
   title: string;
   audience: string;
+  headline: string;
   icon: typeof Layers;
   image: string;
   alt: string;
@@ -19,6 +20,7 @@ const DIVISIONS: {
   {
     title: 'Healthcare Revenue Cycle Management',
     audience: 'Hospitals, clinics & payers',
+    headline: 'Turning Healthcare Complexity Into Operational Clarity.',
     icon: Stethoscope,
     image: IMAGES.healthcareRcm,
     alt: 'Specialist reviewing medical claims on screen',
@@ -34,6 +36,7 @@ const DIVISIONS: {
   {
     title: 'Real Estate & Title Support',
     audience: 'Title firms, lenders & attorneys',
+    headline: 'Clarity Behind Every Property Transaction.',
     icon: Building2,
     image: IMAGES.titleAbstract,
     alt: 'Property title abstract and recorded documents on a desk',
@@ -47,6 +50,7 @@ const DIVISIONS: {
   {
     title: 'Rebar Estimation & Detailing',
     audience: 'Contractors & fabricators',
+    headline: 'Precision Engineered Into Every Structure.',
     icon: Layers,
     image: IMAGES.rebarDetailing,
     alt: 'Rebar shop drawing with a scale ruler and pencil',
@@ -63,7 +67,7 @@ const DIVISIONS: {
 /** The three business divisions, each with its own services. */
 export const DivisionCards: React.FC<{ onNavigate: (page: PageId) => void }> = ({ onNavigate }) => (
   <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
-    {DIVISIONS.map(({ title, audience, icon: Icon, image, alt, accent, page, services }) => (
+    {DIVISIONS.map(({ title, audience, headline, icon: Icon, image, alt, accent, page, services }) => (
       <StaggerItem key={title} className="h-full">
         <article className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-t-4 border-[#E2E8F0] ${accent} bg-white shadow-xs transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl`}>
           <div className="relative aspect-[16/10] overflow-hidden bg-[#0F2C36]">
@@ -75,6 +79,7 @@ export const DivisionCards: React.FC<{ onNavigate: (page: PageId) => void }> = (
           <div className="flex flex-1 flex-col p-5">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0B7A73]">{audience}</p>
             <h3 className="mt-1 text-lg font-bold leading-snug text-[#0F2C36]">{title}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#667487]">{headline}</p>
             <ul className="mt-3 flex-1 space-y-1">
               {services.map(([name, target]) => (
                 <li key={name}>

@@ -119,7 +119,7 @@ export const ContactForm: React.FC<{ onNavigate: (page: PageId) => void }> = ({ 
       noValidate
     >
       <div>
-        <h2 className="text-lg font-bold text-[#0F2C36]">Send Direct Message</h2>
+        <h2 className="text-lg font-bold text-[#0F2C36]">Tell Us What You Need.</h2>
         <p className="text-xs text-[#667487] mt-0.5">
           Questions about medical billing, coding capacity, title search turnaround, or rebar deliverables? Fields marked <span className="text-rose-500">*</span> are required.
         </p>

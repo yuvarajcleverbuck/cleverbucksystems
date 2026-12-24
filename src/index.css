@@ -77,3 +77,9 @@
   .main-nav > a::after, .main-nav > div > button::after { transition: none; }
   * { scroll-behavior: auto !important; }
 }
+
+/* Service page examples: voice wave and title search line */
+.wave-bar { animation: wave 0.9s ease-in-out infinite alternate; }
+@keyframes wave { to { transform: scaleY(0.35); } }
+.scan-line { animation: scan 2.4s linear infinite; }
+@keyframes scan { from { top: 0; } to { top: 100%; } }

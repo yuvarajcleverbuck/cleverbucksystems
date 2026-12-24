@@ -54,8 +54,9 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     title: 'Medical Billing & Revenue Cycle Management',
     shortTitle: 'Medical Billing & RCM',
     kicker: 'End-to-End Revenue Cycle Execution',
+    headline: 'Every Claim. Carefully Managed.',
     summary:
-      'Full-cycle medical billing and revenue cycle management designed for hospitals, physician practices, and health systems seeking faster reimbursements, reduced A/R days, and lower administrative overhead.',
+      'From eligibility checks to payment posting, our billing teams work each step of the revenue cycle with care, so hospitals and practices can see where every claim stands.',
     heroImage: IMAGES.healthcareRcm,
     overview: [
       'Cleverbuck Systems manages every stage of the healthcare revenue cycle—from patient demographics and insurance eligibility verification through charge capture, clean claim submission, and payment posting.',
@@ -92,7 +93,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       'Signed Business Associate Agreement (BAA) and escalation contacts',
     ],
     whyItMatters:
-      'Unworked claims and manual billing bottlenecks lock up working capital. Our structured RCM workflows keep clean claim rates high, shorten A/R cycles, and let clinical teams stay focused on patient care.',
+      'Unworked claims and manual billing bottlenecks lock up working capital. Structured RCM workflows help claims go out clean and keep follow-up moving, so clinical teams can stay focused on patient care.',
   },
   'medical-coding': {
     id: 'medical-coding',
@@ -100,8 +101,9 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     title: 'Medical Coding Services',
     shortTitle: 'Medical Coding',
     kicker: 'Precision Clinical Code Assignment',
+    headline: 'Accuracy That Supports Better Outcomes.',
     summary:
-      'Accurate ICD-10-CM, CPT, and HCPCS coding delivered by trained coding specialists who translate complex clinical documentation into compliant, audit-ready billing codes.',
+      'Trained coding specialists translate clinical documentation into ICD-10-CM, CPT and HCPCS codes, and raise a query when the record needs more detail.',
     heroImage: IMAGES.medicalTranscription,
     overview: [
       'Precise medical coding sits at the center of compliant healthcare reimbursement. Under-coding forfeits earned revenue, while over-coding exposes providers to payer audits and regulatory risk.',
@@ -137,7 +139,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       'Target turnaround schedule (24-hour or same-day encounter queues)',
     ],
     whyItMatters:
-      'Clean, defensible coding prevents first-pass denials, satisfies payer medical necessity rules, and protects your practice against compliance audit penalties.',
+      'Clean, defensible coding helps reduce first-pass denials, satisfies payer medical necessity rules, and prepares your practice for compliance audits.',
   },
   'medical-transcription': {
     id: 'medical-transcription',
@@ -145,8 +147,9 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     title: 'Medical Transcription Services',
     shortTitle: 'Medical Transcription',
     kicker: 'Accurate Clinical Documentation',
+    headline: 'Clinical Information, Clearly Captured.',
     summary:
-      'Fast, confidential transcription of physician dictations, SOAP notes, H&P exams, and operative reports uploaded digitally or via smartphone and toll-free dictation lines.',
+      'Dictated SOAP notes, H&P exams and operative reports, transcribed confidentially, proofread and formatted for physician sign-off.',
     heroImage: IMAGES.medicalTranscription,
     overview: [
       'Clinicians spend valuable hours documenting patient encounters. Cleverbuck Systems converts voice-recorded dictations from physicians, nurses, and specialists into structured, proofread medical records.',
@@ -181,7 +184,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       'Patient demographic roster for accurate record matching',
     ],
     whyItMatters:
-      'Reliable transcription eliminates physician charting backlogs, supports timely referral communication, and establishes clear clinical records for downstream coding and billing.',
+      'Reliable transcription helps clear physician charting backlogs, supports timely referral communication, and establishes clear clinical records for downstream coding and billing.',
   },
   'denial-management': {
     id: 'denial-management',
@@ -189,8 +192,9 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     title: 'Denial Management & Payer Support',
     shortTitle: 'Denial & Payer Support',
     kicker: 'Claim Recovery & Payer Operations',
+    headline: 'Turning Denials Into Actionable Opportunities.',
     summary:
-      'Systematic root-cause denial resolution for healthcare providers alongside scalable claims BPM, paper-to-EDI conversion, repricing, and auto-adjudication support for healthcare payers.',
+      'We find why claims are denied, prepare the appeal and follow it up for providers, and support payers with paper-to-EDI conversion, repricing and adjudication.',
     heroImage: IMAGES.healthcareRcm,
     overview: [
       'Denied and underpaid claims represent immediate revenue leakage. Our denial management analysts categorize CARC/RARC denial codes, gather clinical substantiation, and execute timely payer appeals.',
@@ -226,16 +230,22 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       'Payer adjudication rulesets, fee schedules, or EDI companion guides',
     ],
     whyItMatters:
-      'Structured denial recovery captures revenue that would otherwise be written off, while accurate payer claims processing prevents costly overpayments and speeds member turnaround.',
+      'Structured denial recovery pursues revenue that might otherwise be written off, while careful payer claims processing helps avoid costly overpayments.',
   },
   'title-services': {
     id: 'title-services',
     category: 'title-rebar',
     title: 'Real Estate & Title Support Services',
     shortTitle: 'Real Estate & Title',
+    highlights: [
+      { name: 'Title Search', headline: 'Discover the Details Behind Every Record.', text: 'County record searches that trace ownership, mortgages, liens, judgments and tax status.' },
+      { name: 'Title Abstracting', headline: 'Every Record Matters. Every Detail Counts.', text: 'Recorded deeds, plats, easements and lien instruments summarised and indexed in order.' },
+      { name: 'Title Examination', headline: 'Thorough Review. Clearer Decisions.', text: 'Vesting, requirements and exceptions reviewed and prepared for the commitment draft.' },
+    ],
     kicker: 'US Title Research & Closing Support',
+    headline: 'Clarity Behind Every Property Transaction.',
     summary:
-      '24/7 dedicated title abstracting, chain-of-title verification, lien searches, and title examination support tailored for real estate attorneys, mortgage lenders, and title companies across the United States.',
+      'Title abstracting, chain-of-title verification, lien searches and examination support, available 24/7 to US attorneys, lenders and title companies.',
     heroImage: IMAGES.titleAbstract,
     overview: [
       'Real estate closings depend on clean, verified public records. Cleverbuck Systems partners with US title agencies, underwriters, lenders, and real estate attorneys to perform thorough county record searches and title examinations.',
@@ -278,9 +288,15 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     category: 'title-rebar',
     title: 'Rebar Estimation & Detailing Services',
     shortTitle: 'Rebar Services',
+    highlights: [
+      { name: 'Quantity Take-offs', headline: 'Accurate Quantities. Smarter Planning.', text: 'Tonnage by member type, bar size, steel grade and pour phase for bidding and planning.' },
+      { name: 'Shop Drawings', headline: 'From Structural Plans to Build-Ready Details.', text: '2D placing drawings with bar marks, lap splice details and section cuts.' },
+      { name: 'Bar Bending Schedules', headline: 'Every Measurement. Every Bend. Precisely Detailed.', text: 'Cut lists with shape codes, bend dimensions, cutting lengths and bundle weights.' },
+    ],
     kicker: 'Structural Steel Take-offs & Shop Drawings',
+    headline: 'Precision Engineered Into Every Structure.',
     summary:
-      'Accurate rebar quantity take-offs, 2D placing shop drawings, and bar bending schedules (BBS) built to ACI and CRSI standards for contractors, fabricators, and structural teams.',
+      'Quantity take-offs, 2D placing drawings and bar bending schedules prepared to ACI and CRSI standards for contractors, fabricators and structural teams.',
     heroImage: IMAGES.rebarDetailing,
     overview: [
       'Cleverbuck Systems supports US and international rebar fabricators and concrete contractors with dependable pre-bid estimation and construction-phase detailing.',
@@ -316,7 +332,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
       'Fabricator stock bar lengths, lap criteria, and CAD layering preferences',
     ],
     whyItMatters:
-      'Accurate take-offs protect bid margins, while clash-free shop drawings keep ironworkers productive on site and prevent costly concrete pour delays.',
+      'Accurate take-offs protect bid margins, while clear shop drawings help ironworkers on site and reduce the risk of concrete pour delays.',
   },
 };
 
@@ -387,31 +403,37 @@ export const DATA_SECURITY_CONTROLS = [
 export const INDUSTRIES = [
   {
     name: 'Hospitals & Health Systems',
+    headline: 'Coordinated Revenue Work Across Departments.',
     description:
       'Full-cycle RCM, inpatient/outpatient coding, medical transcription, and A/R backlog recovery for multi-department facilities.',
   },
   {
     name: 'Physician Clinics & Multi-Specialty Groups',
+    headline: 'Daily Billing That Keeps Pace With Patient Care.',
     description:
       'Daily charge entry, clean claim scrubbing, specialty coding, and patient balance follow-up integrated directly with your EHR.',
   },
   {
     name: 'Healthcare Payers & TPAs',
+    headline: 'Structured Claims Work, From Paper to Payment.',
     description:
       'Back-office claims BPM/KPM, paper-to-EDI 837 conversion, contract repricing, and overpayment identification workflows.',
   },
   {
     name: 'US Title Companies & Underwriters',
+    headline: 'Title Files Prepared for Confident Review.',
     description:
       '24/7 county record abstracting, chain-of-title verification, judgment searches, and Schedule A/B commitment preparation.',
   },
   {
     name: 'Real Estate Attorneys & Mortgage Lenders',
+    headline: 'Know What the Record Shows Before Closing.',
     description:
       'Closing support, open mortgage verification, tax status checks, and title examination summaries across US jurisdictions.',
   },
   {
     name: 'Rebar Fabricators & General Contractors',
+    headline: 'From Drawing Set to Fabrication-Ready Schedule.',
     description:
       'Pre-bid rebar quantity take-offs in Excel/aSa/PlanSwift, 2D placing drawings, and shop-ready bar bending schedules.',
   },

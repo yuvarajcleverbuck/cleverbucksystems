@@ -23,8 +23,8 @@ export const QuotePage: React.FC<QuotePageProps> = ({ onNavigate }) => {
 
         <div className="mt-2 mb-10">
           <PageHero
-            eyebrow="Service Scoping & Onboarding"
-            title="Request a Service Quote"
+            eyebrow="Request a Service Quote"
+            title="Define the Work. Plan the Next Step."
             text="Share your healthcare RCM volume, real estate title order specifications, or rebar drawing requirements. Our operations leads respond promptly with staffing options and turnaround schedules."
           />
         </div>

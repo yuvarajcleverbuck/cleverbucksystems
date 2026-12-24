@@ -29,8 +29,8 @@ const CAROUSEL_SLIDES: CarouselSlide[] = [
   {
     id: '01',
     pageId: 'medical-billing',
-    kicker: 'Healthcare Revenue Cycle',
-    title: 'Medical Billing & RCM',
+    kicker: 'Medical Billing & RCM',
+    title: 'Every Claim. Carefully Managed.',
     description:
       'Full-cycle billing, insurance verification, clean claim scrubbing, and proactive A/R follow-up inside your EHR.',
     ctaLabel: 'Explore Billing & RCM',
@@ -40,8 +40,8 @@ const CAROUSEL_SLIDES: CarouselSlide[] = [
   {
     id: '02',
     pageId: 'medical-coding',
-    kicker: 'Clinical Coding & Documentation',
-    title: 'Medical Coding & Transcription',
+    kicker: 'Medical Coding & Transcription',
+    title: 'Accuracy That Supports Better Outcomes.',
     description:
       'Compliant ICD-10-CM, CPT, and HCPCS coding paired with accurate, proofread physician dictation transcripts.',
     ctaLabel: 'Explore Coding Services',
@@ -51,19 +51,19 @@ const CAROUSEL_SLIDES: CarouselSlide[] = [
   {
     id: '03',
     pageId: 'denial-management',
-    kicker: 'Provider Recovery & Payer BPM',
-    title: 'Denial Management & Payer Support',
+    kicker: 'Denial Management & Payer Support',
+    title: 'Turning Denials Into Actionable Opportunities.',
     description:
       'Root-cause denial appeals alongside paper-to-EDI 837 conversion, contract repricing, and auto-adjudication.',
     ctaLabel: 'Explore Payer & Denials',
     image: IMAGES.healthcareRcm,
-    alt: 'Secured healthcare operations server and claims processing center',
+    alt: 'Specialist reviewing healthcare claims and denials',
   },
   {
     id: '04',
     pageId: 'title-services',
-    kicker: 'Real Estate Title Support',
-    title: 'Title Abstracting & Examination',
+    kicker: 'Title Abstracting & Examination',
+    title: 'Clarity Behind Every Property Transaction.',
     description:
       '24/7 county record searches, chain-of-title verification, and commitment prep for US attorneys and title agencies.',
     ctaLabel: 'Explore Title Services',
@@ -73,8 +73,8 @@ const CAROUSEL_SLIDES: CarouselSlide[] = [
   {
     id: '05',
     pageId: 'rebar-services',
-    kicker: 'Structural Steel Engineering',
-    title: 'Rebar Estimation & 2D Detailing',
+    kicker: 'Rebar Estimation & 2D Detailing',
+    title: 'Precision Engineered Into Every Structure.',
     description:
       'Exact quantity take-offs in Excel, aSa, and PlanSwift alongside 2D shop drawings and CRSI bar bending schedules.',
     ctaLabel: 'Explore Rebar Services',
@@ -357,7 +357,7 @@ export const HeroServiceCarousel: React.FC<HeroServiceCarouselProps> = ({ onNavi
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  aria-label={`Show ${slide.title}`}
+                  aria-label={`Show ${slide.kicker}`}
                   onClick={() => handleSelectSlide(idx)}
                   className={`h-1.5 rounded-full transition-all duration-200 ${
                     isActive
