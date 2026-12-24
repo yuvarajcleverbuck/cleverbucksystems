@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { getQuoteChoice, setQuoteChoice } from './quoteChoice';
 import { ServiceCategory } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
 import { PageId } from '../types';
@@ -18,12 +19,14 @@ interface QuoteFormProps {
 }
 
 export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'healthcare-rcm', onNavigate }) => {
-  const [serviceCategory, setServiceCategory] = useState<ServiceCategory>(initialCategory);
+  const [serviceCategory, setServiceCategory] = useState<ServiceCategory>(() => getQuoteChoice()?.category ?? initialCategory);
   const [fullName, setFullName] = useState('');
   const [organization, setOrganization] = useState('');
   const [workEmail, setWorkEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [projectType, setProjectType] = useState('');
+  const [projectType, setProjectType] = useState(() => getQuoteChoice()?.projectType ?? '');
+  // Used once: a later visit starts clean
+  useEffect(() => setQuoteChoice(undefined), []);
   const [scopeDescription, setScopeDescription] = useState('');
   const [estimatedTimeline, setEstimatedTimeline] = useState('Standard Pilot (1-2 weeks)');
   const [attachedFile, setAttachedFile] = useState<{ name: string; size: string; file: File } | null>(null);

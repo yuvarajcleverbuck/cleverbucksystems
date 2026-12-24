@@ -83,3 +83,27 @@
 @keyframes wave { to { transform: scaleY(0.35); } }
 .scan-line { animation: scan 2.4s linear infinite; }
 @keyframes scan { from { top: 0; } to { top: 100%; } }
+
+/* Ring that spreads from the team circle in the closing banner */
+.cta-pulse { animation: cta-pulse 2s ease-out infinite; }
+@keyframes cta-pulse { from { box-shadow: 0 0 0 0 rgba(111, 227, 216, 0.55); } to { box-shadow: 0 0 0 18px rgba(111, 227, 216, 0); } }
+@media (prefers-reduced-motion: reduce) { .cta-pulse { animation: none; } }
+
+/* Home hero background: drawing-sheet grid, and lights along the work line */
+.hero-grid {
+  background-image: linear-gradient(rgba(111, 227, 216, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(111, 227, 216, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 85%);
+}
+.work-light { stroke-dasharray: 5 95; animation: work-light 9s linear infinite; filter: drop-shadow(0 0 5px currentColor); }
+.work-light-late { animation-delay: -4.5s; }
+@keyframes work-light { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .work-light { display: none; } }
+
+/* Three chevrons that keep pointing forward */
+.forward-chevrons { display: inline-flex; margin-left: 0.35em; }
+.forward-chevrons i { width: 0.34em; height: 0.34em; margin-right: 0.08em; border-top: 0.11em solid currentColor; border-right: 0.11em solid currentColor; transform: rotate(45deg); animation: chevron-forward 1.5s ease-in-out infinite; }
+.forward-chevrons i:nth-child(2) { animation-delay: 0.2s; }
+.forward-chevrons i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes chevron-forward { 0%, 100% { opacity: 0.2; } 45% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .forward-chevrons i { animation: none; } }

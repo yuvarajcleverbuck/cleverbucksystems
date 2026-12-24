@@ -228,7 +228,7 @@ export const HeroServiceCarousel: React.FC<HeroServiceCarouselProps> = ({ onNavi
 
   return (
     <div
-      className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-[#091E26] h-[410px] sm:h-[440px] lg:h-[460px] select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6FE3D8]"
+      className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-[#091E26] h-[410px] sm:h-[440px] lg:h-[clamp(370px,calc(100svh-320px),460px)] select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6FE3D8]"
       role="region"
       aria-roledescription="carousel"
       aria-label="Cleverbuck Systems Service Showcase"

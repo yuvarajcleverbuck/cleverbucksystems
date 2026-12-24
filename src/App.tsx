@@ -5,6 +5,7 @@ import { SplashScreen } from './components/SplashScreen';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
+import { QUOTE_CHOICES, setQuoteChoice } from './components/quoteChoice';
 import { EmailFallbackPanel } from './components/EmailFallbackPanel';
 import { getPageMetadata } from './seo';
 import { SITE_URL, pagePath, readLocation } from './routes';
@@ -65,6 +66,8 @@ export default function App() {
   }, [currentPage]);
 
   const handleNavigate = (page: PageId) => {
+    // Asking for a quote from a service page selects that service in the form
+    if (page === 'quote' && QUOTE_CHOICES[currentPage]) setQuoteChoice(QUOTE_CHOICES[currentPage]);
     const path = pagePath(page);
     if (window.location.pathname !== path || window.location.hash) window.history.pushState(null, '', path);
     if (page === currentPage) window.scrollTo({ top: 0, behavior: 'smooth' });

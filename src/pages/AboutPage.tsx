@@ -3,6 +3,8 @@ import { PageId } from '../types';
 import { COMPANY_INFO, IMAGES, DATA_SECURITY_CONTROLS } from '../data/companyData';
 import { FallbackImage } from '../components/FallbackImage';
 import { GlobalPresence } from '../components/GlobalPresence';
+import { PresenceMap } from '../components/PresenceMap';
+import { motion } from 'motion/react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   ShieldCheck,
@@ -49,19 +51,39 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
         {/* Two-Column Company Story & Image */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
-          <div className="lg:col-span-7 space-y-5 text-sm text-[#263445] leading-relaxed">
-            <p>
-              <strong>Cleverbuck Systems Pvt. Ltd.</strong> was established with a clear operational mandate: deliver dependable offshore IT and business process outsourcing solutions while fostering an ethical, rewarding, and secure workplace for skilled specialists.
-            </p>
-            <p>
-              Backed by a dedicated workforce of over 80 trained professionals at our Crosstown Square operations center in Salem, we serve clients across the United States and global markets with round-the-clock execution and strict quality assurance.
-            </p>
-            <p>
-              Our core practice centers on <strong>Healthcare Revenue Cycle Management (RCM)</strong>—supporting hospitals, physician groups, and healthcare payers with medical billing, ICD-10/CPT coding, physician transcription, denial management, and paper-to-EDI claims workflows.
-            </p>
-            <p>
-              In parallel, our specialized divisions provide 24/7 <strong>Real Estate &amp; Title Support Services</strong> for US attorneys, mortgage lenders, and title companies, alongside <strong>Rebar Estimation &amp; Detailing Services</strong> for construction contractors and steel fabricators.
-            </p>
+          <div className="lg:col-span-7 text-sm text-[#263445] leading-relaxed">
+            {/* the story as four steps down one line */}
+            <div className="relative space-y-7">
+              <motion.div aria-hidden="true" initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 1.4 }} className="absolute left-4 top-4 bottom-4 w-0.5 origin-top bg-[#0B7A73]/40" />
+            <SectionReveal className="relative pl-12">
+              <span aria-hidden="true" className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-[#0F2C36] text-xs font-bold text-[#6FE3D8]">1</span>
+              <h2 className="text-base font-bold text-[#0F2C36] leading-8">Our Mandate</h2>
+              <p className="mt-1">
+                <strong>Cleverbuck Systems Pvt. Ltd.</strong> was established with a clear operational mandate: deliver dependable offshore IT and business process outsourcing solutions while fostering an ethical, rewarding, and secure workplace for skilled specialists.
+              </p>
+            </SectionReveal>
+            <SectionReveal className="relative pl-12">
+              <span aria-hidden="true" className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-[#0F2C36] text-xs font-bold text-[#6FE3D8]">2</span>
+              <h2 className="text-base font-bold text-[#0F2C36] leading-8">Our People</h2>
+              <p className="mt-1">
+                Backed by a dedicated workforce of over 80 trained professionals at our Crosstown Square operations center in Salem, we serve clients across the United States and global markets with round-the-clock execution and strict quality assurance.
+              </p>
+            </SectionReveal>
+            <SectionReveal className="relative pl-12">
+              <span aria-hidden="true" className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-[#0F2C36] text-xs font-bold text-[#6FE3D8]">3</span>
+              <h2 className="text-base font-bold text-[#0F2C36] leading-8">Healthcare Practice</h2>
+              <p className="mt-1">
+                Our core practice centers on <strong>Healthcare Revenue Cycle Management (RCM)</strong>—supporting hospitals, physician groups, and healthcare payers with medical billing, ICD-10/CPT coding, physician transcription, denial management, and paper-to-EDI claims workflows.
+              </p>
+            </SectionReveal>
+            <SectionReveal className="relative pl-12">
+              <span aria-hidden="true" className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full bg-[#0F2C36] text-xs font-bold text-[#6FE3D8]">4</span>
+              <h2 className="text-base font-bold text-[#0F2C36] leading-8">Title &amp; Rebar Divisions</h2>
+              <p className="mt-1">
+                In parallel, our specialized divisions provide 24/7 <strong>Real Estate &amp; Title Support Services</strong> for US attorneys, mortgage lenders, and title companies, alongside <strong>Rebar Estimation &amp; Detailing Services</strong> for construction contractors and steel fabricators.
+              </p>
+            </SectionReveal>
+            </div>
           </div>
 
           <div className="lg:col-span-5">
@@ -81,6 +103,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <h2 className="text-2xl font-bold text-[#0F2C36]">One Delivery Center. A Clear Line to Your Team.</h2>
             <p className="text-sm text-[#667487] leading-relaxed">{COMPANY_INFO.operatingHours}</p>
           </div>
+          <PresenceMap />
           <GlobalPresence />
         </SectionReveal>
 
