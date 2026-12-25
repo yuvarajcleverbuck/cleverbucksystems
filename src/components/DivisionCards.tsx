@@ -72,8 +72,9 @@ export const DivisionCards: React.FC<{ onNavigate: (page: PageId) => void }> = (
           <article
             key={title}
             onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(i)}
+            onClick={() => setOpen(i)} // a tap anywhere on a closed card opens it, not only on its title
             className={`relative isolate flex flex-col justify-end overflow-hidden rounded-3xl bg-[#0F2C36] text-white transition-[flex-grow,min-height] duration-500 ease-out lg:basis-0 ${
-              active ? 'min-h-[31rem] lg:min-h-0 lg:grow-[3]' : 'min-h-[9rem] lg:min-h-0 lg:grow'
+              active ? 'min-h-[31rem] lg:min-h-0 lg:grow-[3]' : 'min-h-[9rem] cursor-pointer lg:min-h-0 lg:grow'
             }`}
           >
             <FallbackImage src={image} alt={alt} className={`absolute inset-0 -z-10 h-full w-full object-cover ${active ? 'drift' : ''}`} />
