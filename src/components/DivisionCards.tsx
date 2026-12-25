@@ -5,6 +5,7 @@ import { PageId } from '../types';
 import { IMAGES } from '../data/companyData';
 import { FallbackImage } from './FallbackImage';
 import { PageLink } from './PageLink';
+import { revealOnPhone } from './revealOnPhone';
 
 const DIVISIONS: {
   title: string;
@@ -72,8 +73,13 @@ export const DivisionCards: React.FC<{ onNavigate: (page: PageId) => void }> = (
           <article
             key={title}
             onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(i)}
-            onClick={() => setOpen(i)} // a tap anywhere on a closed card opens it, not only on its title
-            className={`relative isolate flex flex-col justify-end overflow-hidden rounded-3xl bg-[#0F2C36] text-white transition-[flex-grow,min-height] duration-500 ease-out lg:basis-0 ${
+            // A tap anywhere on a closed card opens it; on a phone the card then moves up to sit under the header
+            onClick={(e) => {
+              if (active) return;
+              setOpen(i);
+              revealOnPhone(e.currentTarget);
+            }}
+            className={`relative isolate flex scroll-mt-[6rem] flex-col justify-end overflow-hidden rounded-3xl bg-[#0F2C36] text-white transition-[flex-grow] duration-500 ease-out lg:basis-0 ${
               active ? 'min-h-[31rem] lg:min-h-0 lg:grow-[3]' : 'min-h-[9rem] cursor-pointer lg:min-h-0 lg:grow'
             }`}
           >
@@ -81,7 +87,7 @@ export const DivisionCards: React.FC<{ onNavigate: (page: PageId) => void }> = (
             <div aria-hidden="true" className={`absolute inset-0 -z-10 bg-gradient-to-t from-[#0F2C36] ${active ? 'via-[#0F2C36]/85 to-[#0F2C36]/10' : 'via-[#0F2C36]/70 to-[#0F2C36]/40'}`} />
             <div className="p-5 sm:p-7">
               <h3>
-                <button type="button" aria-expanded={active} onClick={() => setOpen(i)} onFocus={() => setOpen(i)} className="flex w-full items-center gap-3 text-left">
+                <button type="button" aria-expanded={active} onFocus={(e) => e.currentTarget.matches(':focus-visible') && setOpen(i)} className="flex w-full items-center gap-3 text-left">
                   <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors ${active ? 'bg-[#6FE3D8] text-[#0F2C36]' : 'bg-white text-[#0B7A73]'}`}>
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </span>
